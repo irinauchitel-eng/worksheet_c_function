@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דף עבודה בנושא פונקציות</title>
+<meta name="claude:search" content="Interactive Hebrew worksheet on functions in the C language, with nine questions laid out as stations on a transit line. Students open graded hints, write C code in a built-in editor, run it in the page with keyboard input, step through it line by line and get automatic checks. דף עבודה אינטראקטיבי, תרגול פונקציות בשפת C, מהדר ועורך קוד בדפדפן.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Cousine:wght@400;700&display=swap">
+<style>
+/* קו מטרו: תשע תחנות, צבע לכל סוג שאלה. כחול=קריאת קוד, אדום=כתיבת פונקציה, ענבר=תוכנית שלמה */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111318,#eef0f4);--mut:light-dark(#555b66,#a6adba);--soft:light-dark(#f1f2f4,#1a1e26);--rule:light-dark(#d5d8de,#333a46);--blue:#0a5cff;--red:#e6261f;--amb:#ffb400;--link:light-dark(#0a4fe0,#86aeff);--bad:light-dark(#b9150f,#ff8d87);--ed:#14171d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+.w{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,3vw,40px)}
+code,pre,.m{font-family:Consolas,Cousine,"Courier New",monospace;direction:ltr;unicode-bidi:isolate}
+code{overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:none;border-radius:99px;font-weight:500;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button.go{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-block:24px 4px}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;line-height:1.05}
+header p{color:var(--mut);margin-top:8px}
+#map{position:relative;height:172px;margin-block:6px 0}
+#map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#map polyline{fill:none;stroke:var(--ink);stroke-width:9;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#map button{position:absolute;transform:translate(50%,-22px);border:0;padding:0;width:calc(100%/9);min-height:44px;border-radius:12px;font-size:14px;line-height:1.3}
+#map b{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 5px;border-radius:50%;background:var(--bg);border:7px solid var(--c);font-size:16px;font-weight:800}
+#map .cur b{background:var(--c);color:var(--on);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--ink)}
+#map .ok b{background:var(--ink);color:var(--bg)}
+#map .cur span{font-weight:700}
+.read{--c:var(--blue);--on:#fff}.write{--c:var(--red);--on:#fff}.prog{--c:var(--amb);--on:#111318}
+@media(max-width:700px){#map{height:128px}#map span{display:none}#map b{width:34px;height:34px;border-width:5px;font-size:14px}#map button{transform:translate(50%,-17px)}#map polyline{stroke-width:6}}
+</style>
+<header class="w"><h1>דף עבודה בנושא פונקציות</h1><p>שפת C. בחרו תחנה, פתרו והריצו את הקוד כאן בדף.</p>
+<nav id="map" aria-label="שאלות"></nav></header>
+<style>
+#q{padding-block:18px 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 36px;align-items:start}
+@media(max-width:860px){#q{grid-template-columns:minmax(0,1fr)}}
+.kind{display:inline-block;background:var(--c);color:var(--on);padding:3px 14px;border-radius:99px;font-weight:700;font-size:15px}
+h2{font-size:22px;line-height:1.4;font-weight:700;margin-top:12px;text-wrap:pretty}
+#qt p,#qt ul{margin-top:8px;font-size:17px}#qt ul{padding-inline-start:22px}
+h3{font-size:18px;font-weight:700;margin:24px 0 8px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:4px 12px;align-items:center;padding-block:8px;border-top:1px solid var(--rule)}
+.pr input{direction:ltr;text-align:center}
+input,textarea.t{border:2px solid var(--rule);border-radius:10px;background:var(--bg);padding:8px 12px;min-height:44px;width:100%}
+textarea.t{min-height:110px;resize:vertical;display:block}
+.fb{grid-column:1/-1;font-size:15px}.y::before{content:"✓ ";font-weight:800}.n::before{content:"✗ ";font-weight:800}.n{color:var(--bad)}
+.note{font-size:14px;color:var(--mut);margin-top:6px}
+#hs{list-style:none;padding:0;display:grid;gap:10px}
+#hs li{background:var(--soft);border-radius:12px;padding:12px 16px}
+#hs b{display:block;font-size:15px}
+#hs pre{margin:8px 0 0;overflow-x:auto;font-size:15px;line-height:1.5;text-align:left}
+#hb{margin-top:10px}
+</style>
+<main id="q" class="w">
+<section id="side"><span class="kind" id="kd"></span><div id="qt"></div>
+<div id="pd"><h3>בדקו שהבנתם</h3><div id="ps"></div><button id="pb" style="margin-top:10px">בדיקת התשובות</button></div>
+<div id="xd"><h3><label for="xp">ההסבר שלכם</label></h3><textarea class="t" id="xp"></textarea><p class="note" id="xn">ההסבר נשמר ונכנס להגשה. הוא לא נבדק אוטומטית.</p></div>
+<h3>נתקעתם? קחו רמז</h3><ol id="hs"></ol><button id="hb"></button></section>
+<style>
+#ide{background:var(--ed);color:#eef0f4;border-radius:16px;overflow:hidden;color-scheme:dark}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;align-items:center}
+#ide button{border-color:#5d6675;color:#eef0f4}
+#ide button.go{background:#fff;color:#111318;border-color:#fff;font-weight:700}
+#ide :focus-visible{outline-color:#8db4ff}
+#ed{direction:ltr;display:grid;grid-template-columns:auto minmax(0,1fr);max-height:62vh;overflow:auto;border-block:1px solid #2c323d;font:15px/1.55 Consolas,Cousine,"Courier New",monospace;tab-size:4}
+#gt{padding:12px 8px 12px 14px;text-align:right;color:#8a93a3;user-select:none;white-space:pre;position:sticky;left:0;background:var(--ed);z-index:2;min-height:300px}
+#gt i{font-style:normal;display:block;padding-inline:4px;border-radius:4px}#gt .e{background:var(--red);color:#fff}#gt .s{background:var(--amb);color:#111318}
+#cw{overflow-x:auto;overflow-y:hidden}
+#cs{position:relative;min-width:100%;width:max-content;min-height:100%}
+#hl,#cd{margin:0;padding:12px 24px 12px 6px;font:inherit;white-space:pre;tab-size:4;letter-spacing:0;text-align:left}
+#hl{pointer-events:none;min-height:100%}
+#cd{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;color:transparent;caret-color:#fff;resize:none;overflow:hidden;outline-offset:-3px!important}
+#cd::selection{background:#2f5fc4aa}
+#hl u{text-decoration:none;color:#8db4ff}#hl s{text-decoration:none;color:#ffc94a}#hl em{font-style:normal;color:#98a1b0}#hl q{quotes:none;color:#ff9e98}#hl q::before,#hl q::after{content:none}
+#hl mark{color:inherit;background:none;display:inline}
+#hl .ln{position:absolute;inset-inline:0;height:1.55em;background:#ffb40033}#hl .ln.e{background:#e6261f44}
+#term{padding:12px 16px 16px}
+#term h3{margin:0 0 6px;font-size:15px;color:#b9c0cc;font-weight:500}
+#to{margin:0;min-height:72px;max-height:340px;overflow:auto;white-space:pre;tab-size:8;font-size:15px;line-height:1.5;text-align:left}
+#to span{color:#ffc94a}
+#fi{display:flex;gap:8px;direction:ltr;margin-top:8px}#fi input{background:#232833;border-color:#ffb400;font-family:Consolas,Cousine,monospace;font-size:16px}
+#fi button{flex:none}
+.msg{border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15px}.err{background:#5a1512;color:#fff}.wrn{background:#3d3110;color:#ffe3a0}
+.msg b{margin-inline-end:6px}
+#stp{padding:12px 16px;border-top:1px solid #2c323d}#stp .bar{padding:0 0 8px}
+#sr{flex:1 1 140px;padding:0;border:0;accent-color:#ffb400;direction:ltr}
+.fr{display:inline-block;vertical-align:top;border:2px solid #5d6675;border-radius:10px;padding:6px 12px;margin:4px 0 4px 8px;direction:ltr;text-align:left;max-width:100%;overflow-wrap:anywhere}.fr:last-child{border-color:#ffb400}
+.fr b{display:block;font-weight:700}
+#ck{margin-top:18px}#ck li{padding:9px 0;border-top:1px solid var(--rule);list-style:none}#ck ul{padding:0}
+#ck small{display:block;font-size:15px;color:var(--ink)}
+.res{font-weight:700;font-size:18px}
+@media(pointer:coarse){#ed{font-size:16px}}
+</style>
+<section>
+<div id="ide"><div class="bar"><button class="go" id="run">הרצה</button><button id="chk">בדיקת הפתרון</button><button id="sb">צעד אחר צעד</button><button id="rs">קוד התחלתי</button></div>
+<div id="ed"><div id="gt" aria-hidden="true"></div><div id="cw"><div id="cs"><pre id="hl" aria-hidden="true"></pre><textarea id="cd" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="עורך קוד בשפת C"></textarea></div></div></div>
+<div id="stp" hidden><div class="bar"><button id="s0">הקודם</button><button id="s1" class="go">הבא</button><input type="range" id="sr" min="0" value="0" aria-label="מספר הצעד"><span id="sn"></span></div><div id="sf"></div><p class="note" style="color:#b9c0cc">השורה המסומנת היא הבאה לביצוע.</p></div>
+<div id="term"><h3>חלון הפלט</h3><pre id="to" dir="ltr" tabindex="0"></pre><form id="fi" hidden><input id="in" autocomplete="off" aria-label="קלט לתוכנית" placeholder="input"><button class="go">Enter</button></form><div id="ms" aria-live="polite"></div></div></div>
+<div id="ck" aria-live="polite"></div>
+</section></main>
+<style>
+footer{background:var(--soft);padding-block:32px 48px}footer h2{margin:0 0 6px}
+.sub{display:grid;grid-template-columns:minmax(0,320px) auto minmax(0,1fr);gap:12px;align-items:end;margin-top:14px}
+@media(max-width:700px){.sub{grid-template-columns:minmax(0,1fr)}}
+details{margin-top:16px}summary{cursor:pointer;min-height:44px;padding-block:10px;color:var(--link)}
+#rp{min-height:260px;font:14px/1.5 Consolas,Cousine,monospace;unicode-bidi:plaintext}
+</style>
+<footer><div class="w"><h2>הגשה</h2><p>ההעתקה אוספת את ההסברים, הקוד, תוצאות הבדיקה ומספר הרמזים מכל השאלות. הדביקו אותה במטלה או במסמך.</p>
+<div class="sub"><label>שם התלמיד/ה<input id="nm" autocomplete="name"></label><button class="go" id="cp">העתקת התשובות</button><span id="cpm" aria-live="polite"></span></div>
+<details id="dt"><summary>תצוגה מקדימה של ההגשה</summary><textarea class="t" id="rp" readonly aria-label="תוכן ההגשה"></textarea></details>
+<p class="note">העבודה נשמרת בדפדפן הזה בלבד. במחשב אחר מתחילים מחדש.</p></div></footer>
+<script id="engine">
+/* מפרש C קטן לתרגול: מהדר ל-closures, רץ סינכרונית. כשחסר קלט הריצה נעצרת ומתחילה שוב עם הקלט שנוסף. */
+const MiniC=(()=>{
+class CErr extends Error{constructor(line,msg){super(msg);this.line=line}}
+class Need{} class Exit{}
+const die=(l,m)=>{throw new CErr(l,m)};
+const I=(n,b,s,z)=>({k:'i',n,b,s,z}),INT=I('int',32,1,4),CHAR=I('char',8,1,1),SHORT=I('short',16,1,2),LONG=I('long',64,1,8),
+ UINT=I('unsigned int',32,0,4),UCHAR=I('unsigned char',8,0,1),USHORT=I('unsigned short',16,0,2),ULONG=I('unsigned long',64,0,8),
+ FLT={k:'f',n:'float',z:4},DBL={k:'f',n:'double',z:8},VOID={k:'v',n:'void',z:1};
+const ptr=t=>({k:'p',to:t,z:8}),tn=t=>t.k=='p'?tn(t.to)+'*':t.k=='a'?tn(t.of)+'[]':t.n;
+const size=t=>t.k=='a'?t.len*size(t.of):1,bytes=t=>t.k=='a'?t.len*bytes(t.of):t.z;
+const decay=t=>t.k=='a'?ptr(t.of):t,num=t=>t.k=='i'||t.k=='f';
+const conv=t=>t.k=='f'?(t==FLT?Math.fround:v=>v):t.k!='i'?v=>v:t.b==32?(t.s?v=>v|0:v=>v>>>0):t.b==8?(t.s?v=>v<<24>>24:v=>v&255):t.b==16?(t.s?v=>v<<16>>16:v=>v&65535):
+ v=>{v=Math.trunc(v);return Math.abs(v)<9.2e18&&(t.s||v>=0)?v:Number.isFinite(v)?Number(t.s?BigInt.asIntN(64,BigInt(v)):BigInt.asUintN(64,BigInt(v))):0};
+const KW=new Set('int char short long float double void unsigned signed const static if else for while do switch case default break continue return sizeof struct union enum typedef goto extern register volatile bool'.split(' '));
+const TY=new Set('int char short long float double void unsigned signed const static extern register volatile bool'.split(' '));
+const OPS=['<<=','>>=','...','++','--','->','<<','>>','<=','>=','==','!=','&&','||','+=','-=','*=','/=','%=','&=','|=','^=',...'+-*/%=<>!&|^~?:;,.(){}[]'];
+const ESC={n:10,t:9,r:13,0:0,a:7,b:8,f:12,v:11,'\\':92,"'":39,'"':34,'?':63};
+
+function lex(src){
+ const T=[],inc=[],mac={};let i=0,line=1;const s=src.replace(/\r\n?/g,'\n');
+ const esc=()=>{const c=s[i++];if(c=='x'){let h='';while(/[0-9a-f]/i.test(s[i]||''))h+=s[i++];return parseInt(h,16)}
+  if(/[0-7]/.test(c)){let o=c;while(/[0-7]/.test(s[i]||'')&&o.length<3)o+=s[i++];return parseInt(o,8)}
+  if(!(c in ESC))die(line,`התו \\${c} לא מוכר. אולי התכוונתם ל-\\n (ירידת שורה)?`);return ESC[c]};
+ while(i<s.length){const c=s[i];
+  if(c=='\n'){line++;i++;continue}
+  if(/[\s\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/.test(c)){i++;continue}
+  if(s.startsWith('//',i)){while(i<s.length&&s[i]!='\n')i++;continue}
+  if(s.startsWith('/*',i)){const l0=line;const e=s.indexOf('*/',i+2);if(e<0)die(l0,'הערה שנפתחה ב-/* ולא נסגרה ב-*/');for(;i<e+2;i++)if(s[i]=='\n')line++;continue}
+  if(c=='#'){let e=s.indexOf('\n',i);if(e<0)e=s.length;const d=s.slice(i,e).replace(/\/\/.*|\/\*.*?\*\//g,'').trim();let m;
+   if(m=/^#\s*include\s*[<"]\s*([\w.]+)\s*[>"]$/.exec(d)){inc.push(m[1]);if(!/^(stdio|stdlib|math|string|ctype|time|conio|stdbool|windows|limits)\.h$/.test(m[1]))die(line,/iostream/.test(m[1])?'iostream שייך ל-C++. בשפת C כותבים #include <stdio.h>':`הספרייה ${m[1]} לא מוכרת. התכוונתם ל-stdio.h?`)}
+   else if(m=/^#\s*define\s+(\w+)(\(?)\s*(.*)$/.exec(d)){if(m[2]&&d[d.indexOf(m[1])+m[1].length]=='(')die(line,'מאקרו עם פרמטרים לא נתמך כאן. כתבו פונקציה רגילה');const r=lex((m[2]||'')+m[3]);mac[m[1]]=r.T.slice(0,-1)}
+   else if(!/^#\s*pragma/.test(d))die(line,'שורת # לא תקינה. הצורה הנכונה: #include <stdio.h>');
+   i=e;continue}
+  if(/[A-Za-z_]/.test(c)){let j=i;while(/\w/.test(s[j]||''))j++;const v=s.slice(i,j);i=j;
+   if(mac[v])T.push(...mac[v].map(t=>({...t,line})));else T.push({k:KW.has(v)?'kw':'id',v,line});continue}
+  const m=/^(0[xX][0-9a-fA-F]+|(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?)([a-zA-Z_]\w*)?/.exec(s.slice(i,i+60));
+  if(m){i+=m[0].length;const suf=(m[4]||'').toLowerCase(),fl=/[.eE]/.test(m[1])&&!/^0x/i.test(m[1]);
+   if(!/^([ul]*|f)$/.test(suf))die(line,`"${m[0]}" אינו מספר ואינו שם חוקי. שם של משתנה לא יכול להתחיל בספרה`);
+   let v=/^0\d+$/.test(m[1])?parseInt(m[1],8):Number(m[1]);if(fl&&suf=='f')v=Math.fround(v);T.push({k:'num',v,t:fl?(suf=='f'?FLT:DBL):/l/.test(suf)||v>2147483647?LONG:/u/.test(suf)?UINT:INT,line});continue}
+  if(c=='"'){i++;const a=[];for(;;){if(i>=s.length||s[i]=='\n')die(line,'מחרוזת נפתחה ב-" ולא נסגרה באותה שורה');if(s[i]=='"'){i++;break}if(s[i]=='\\'){i++;a.push(esc())}else{const p=s.codePointAt(i);a.push(p);i+=p>65535?2:1}}
+   const p=T[T.length-1];if(p&&p.k=='str')p.v=p.v.concat(a);else T.push({k:'str',v:a,line});continue}
+  if(c=="'"){i++;let v;if(s[i]=='\\'){i++;v=esc()}else v=s.charCodeAt(i++);if(s[i]!="'")die(line,"בין גרשיים בודדים מותר תו אחד בלבד, למשל '+'. למחרוזת משתמשים ב-\"");i++;T.push({k:'num',v,t:INT,line});continue}
+  const o=OPS.find(o=>s.startsWith(o,i));if(!o)die(line,/[“”״‘’׳]/.test(c)?`הגרש ${c} הוא לא הגרש של C. הקלידו " או ' מהמקלדת באנגלית`:/[א-ת]/.test(c)?'יש כאן אותיות בעברית מחוץ למחרוזת או להערה':`התו ${c} לא חוקי כאן`);
+  i+=o.length;T.push({k:'op',v:o,line})}
+ T.push({k:'eof',v:'סוף הקובץ',line});return{T,inc}}
+
+function parse(src){
+ const{T,inc}=lex(src);let p=0,depth=0;const top=[];
+ const is=v=>T[p].v===v&&(T[p].k=='op'||T[p].k=='kw'),ac=v=>is(v)&&(p++,true),L=()=>T[p].line,prev=()=>T[p-1]?T[p-1].line:1;
+ const show=t=>t.k=='str'?'מחרוזת':t.k=='eof'?'סוף הקובץ':`"${t.v}"`;
+ const ex=(v,where='')=>{if(ac(v))return;
+  if(v==';')die(prev(),`חסר ; בסוף הפקודה בשורה ${prev()}`);
+  if(v==')')die(prev(),`חסר סוגר ) ${where}`);
+  if(v=='}')die(L(),'חסר } — יש בלוק שנפתח ב-{ ולא נסגר');
+  die(L(),`כאן צריך להופיע ${v} ${where}, אבל נמצא ${show(T[p])}`)};
+ const isT=(q=p)=>T[q].k=='kw'&&TY.has(T[q].v);
+ function spec(){const c={};let st=false,l=L();while(isT()){const v=T[p++].v;if(v=='static')st=true;else c[v]=(c[v]||0)+1}
+  let t;if(c.void)t=VOID;else if(c.double)t=DBL;else if(c.float)t=FLT;else if(c.char)t=c.unsigned?UCHAR:CHAR;else if(c.short)t=c.unsigned?USHORT:SHORT;else if(c.long)t=c.unsigned?ULONG:LONG;else if(c.int||c.bool||c.signed||c.unsigned)t=c.unsigned?UINT:INT;else die(l,'חסר טיפוס (למשל int) בהצהרה');return{t,st}}
+ function declr(t,param){while(ac('*')){t=ptr(t);while(ac('const'));}
+  const l=L();let name=null;if(T[p].k=='id')name=T[p++].v;else if(!param)die(l,T[p].k=='kw'?`המילה ${T[p].v} שמורה בשפה ואי אפשר להשתמש בה כשם`:`כאן צריך להופיע שם, אבל נמצא ${show(T[p])}`);
+  const dims=[];while(ac('[')){if(ac(']')){dims.push(null);continue}const e=cond();const v=cst(e);if(v==null)die(l,'גודל של מערך חייב להיות מספר קבוע');if(v<=0)die(l,'גודל של מערך חייב להיות חיובי');dims.push(v);ex(']')}
+  for(let i=dims.length-1;i>=0;i--)t={k:'a',of:t,len:dims[i]};return{t,name,line:l}}
+ function cst(e){if(!e)return null;if(e.n=='num')return e.v;if(e.n=='un'){const a=cst(e.a);return a==null?null:e.op=='-'?-a:e.op=='+'?a:e.op=='~'?~a:null}
+  if(e.n=='bin'){const a=cst(e.a),b=cst(e.b);if(a==null||b==null)return null;return({'+':a+b,'-':a-b,'*':a*b,'/':b?Math.trunc(a/b):null,'%':b?a%b:null,'<<':a<<b})[e.op]??null}return null}
+ function init(){if(ac('{')){const a=[];while(!is('}')){a.push(init());if(!ac(','))break}ex('}');return{n:'list',a,line:prev()}}return asg()}
+ const E=()=>{let a=asg();while(is(',')){const line=L();p++;a={n:'comma',a,b:asg(),line}}return a};
+ function asg(){const a=cond();const t=T[p];if(t.k=='op'&&/^([-+*\/%&|^]|<<|>>)?=$/.test(t.v)){p++;return{n:'asg',op:t.v.slice(0,-1),a,b:asg(),line:t.line}}return a}
+ function cond(){const c=bin(0);if(is('?')){const line=L();p++;const a=E();ex(':');return{n:'cond',c,a,b:cond(),line}}return c}
+ const LV=[['||'],['&&'],['|'],['^'],['&'],['==','!='],['<','>','<=','>='],['<<','>>'],['+','-'],['*','/','%']];
+ function bin(l){if(l==LV.length)return un();let a=bin(l+1);while(T[p].k=='op'&&LV[l].includes(T[p].v)){const t=T[p++];a={n:'bin',op:t.v,a,b:bin(l+1),line:t.line}}return a}
+ function un(){const t=T[p];
+  if(t.k=='op'){if(['-','+','!','~','&','*'].includes(t.v)){p++;return{n:'un',op:t.v,a:un(),line:t.line}}
+   if(t.v=='++'||t.v=='--'){p++;return{n:'inc',op:t.v[0],pre:1,a:un(),line:t.line}}
+   if(t.v=='('&&isT(p+1)){p++;const{t:b}=spec();const d=declr(b,1);ex(')');return{n:'cast',t:d.t,a:un(),line:t.line}}}
+  if(is('sizeof')){p++;if(is('(')&&isT(p+1)){p++;const d=declr(spec().t,1);ex(')');return{n:'num',v:bytes(d.t),t:INT,line:t.line}}return{n:'sizeof',a:un(),line:t.line}}
+  return post()}
+ function post(){let a=prim();for(;;){const line=L();
+  if(ac('(')){if(a.n!='id')die(line,'סוגריים כאן נראים כמו קריאה לפונקציה. אם התכוונתם לכפל, כתבו *');const args=[];if(!is(')'))do{if(isT())die(line,`בקריאה לפונקציה ${a.v} לא כותבים את הטיפוס (${T[p].v}), רק את הערך`);args.push(asg())}while(ac(','));ex(')',`בסוף הקריאה ל-${a.v}`);a={n:'call',f:a.v,args,line}}
+  else if(ac('[')){const i=E();ex(']');a={n:'idx',a,i,line}}
+  else if(is('++')||is('--')){a={n:'inc',op:T[p++].v[0],a,line}}
+  else if(is('.')||is('->'))die(line,'מבנים (struct) לא נתמכים בחלון ההרצה הזה');
+  else return a}}
+ function prim(){const t=T[p];if(t.k=='num'){p++;return{n:'num',v:t.v,t:t.t,line:t.line}}if(t.k=='str'){p++;return{n:'str',v:t.v,line:t.line}}
+  if(t.k=='id'){p++;return{n:'id',v:t.v,line:t.line}}if(ac('(')){const e=E();ex(')');return e}
+  if(t.k=='kw'&&t.v=='else')die(t.line,'else בלי if מתאים. בדקו אם יש ; מיותר אחרי ה-if או סוגר מסולסל חסר');
+  if(t.k=='eof')die(prev(),'הקוד נגמר באמצע. חסר } או ביטוי');
+  if(t.v==';'||t.v==')')die(t.line,`חסר ביטוי לפני ${t.v}`);
+  die(t.line,`לא ציפינו כאן ל-${show(t)}`)}
+ function decl(){const line=L(),{t:b,st}=spec();const ds=[];if(is(';')){p++;return{n:'decl',ds,line}}
+  do{const d=declr(b);if(is('('))return fnd(d,ds,line);if(d.t==VOID)die(d.line,`משתנה לא יכול להיות מטיפוס void`);d.st=st;if(ac('='))d.init=init();if(d.t.k=='a'&&d.t.len==null){if(d.init&&d.init.n=='list')d.t={...d.t,len:d.init.a.length};else if(d.init&&d.init.n=='str')d.t={...d.t,len:d.init.v.length+1};else die(d.line,`חסר גודל למערך ${d.name}`)}ds.push(d)}while(ac(','));
+  ex(';');return{n:'decl',ds,line}}
+ function fnd(d,ds,line){ex('(');const ps=[];let knr=false;if(is(')'))knr=true;else if(is('void')&&T[p+1].v==')')p++;else do{if(!isT())die(L(),T[p].k=='id'?`בהגדרת הפונקציה ${d.name}: לפני כל פרמטר חייב להופיע טיפוס, למשל int ${T[p].v}`:`פרמטר לא תקין בהגדרת ${d.name}`);const q=declr(spec().t,1);q.t=decay(q.t);if(q.t==VOID)die(q.line,'פרמטר לא יכול להיות מטיפוס void');ps.push(q)}while(ac(','));ex(')',`בסוף רשימת הפרמטרים של ${d.name}`);
+  const F={n:'fn',name:d.name,t:d.t,ps,line,knr,pos:p};
+  if(depth){if(is('{'))die(line,`הפונקציה ${d.name} מוגדרת בתוך פונקציה אחרת. כנראה חסר } לפניה`);ex(';');return F}
+  if(ac(';')){if(is('{'))die(prev(),`יש ; מיותר אחרי הכותרת של הפונקציה ${d.name}`);return F}
+  if(!is('{'))die(prev(),`אחרי הכותרת של ${d.name} צריך להופיע {`);
+  const un=ps.find(q=>!q.name);if(un)die(un.line,`חסר שם לפרמטר בהגדרת ${d.name}`);
+  depth++;F.body=blk();depth--;F.end=prev();return F}
+ function blk(){const line=L();ex('{');const a=[];while(!is('}')){if(T[p].k=='eof')die(line,`הסוגר { שנפתח בשורה ${line} לא נסגר. חסר }`);a.push(st())}p++;return{n:'blk',a,line}}
+ function par(w){if(!is('('))die(L(),`אחרי ${w} צריך להופיע (`);p++;const e=E();ex(')',`אחרי התנאי של ${w}`);return e}
+ const lone=(w,l)=>{if(is(';')&&T[p+1].v=='{')W.push({line:l,msg:`יש ; מיד אחרי ה-${w}, ולכן הבלוק שאחריו לא שייך אליו`})};const W=[];
+ function st(){const line=L();if(T[p].k=='op'&&T[p].v=='{')return blk();if(ac(';'))return{n:'nop',line};
+  if(T[p].k!='kw'){if(T[p].k=='id'&&T[p+1].k=='id'){die(line,`"${T[p].v}" אינו טיפוס מוכר${near(T[p].v,[...TY])}`)}const e=E();ex(';');return{n:'ex',e,line}}
+  const k=T[p].v;
+  if(isT())return decl();
+  if(k=='if'){p++;const c=par('if');lone('if',line);const a=st();let b=null;if(ac('else')){lone('else',line);b=st()}return{n:'if',c,a,b,line}}
+  if(k=='while'){p++;const c=par('while');lone('while',line);return{n:'loop',c,b:st(),line}}
+  if(k=='do'){p++;const b=st();if(!ac('while'))die(L(),'אחרי הבלוק של do צריך להופיע while');const c=par('while');ex(';');return{n:'loop',c,b,post:1,line}}
+  if(k=='for'){p++;if(!ac('('))die(L(),'אחרי for צריך להופיע (');let i=null,c=null,s=null;if(isT())i=decl();else{if(!is(';'))i={n:'ex',e:E(),line};fs()}if(!is(';'))c=E();fs();if(!is(')'))s=E();ex(')','בסוף הכותרת של for');lone('for',line);return{n:'loop',i,c,s,b:st(),line,isFor:1}}
+  if(k=='switch'){p++;const e=par('switch');const items=[],labs=[];if(!is('{'))die(L(),'אחרי switch(...) צריך להופיע {');p++;while(!is('}')){if(T[p].k=='eof')die(line,'הבלוק של switch לא נסגר. חסר }');
+    if(is('case')||is('default')){const l=L(),d=is('default');p++;let v=null;if(!d){const q=cond();v=cst(q);if(q.n=='str')die(l,"ב-case משתמשים בתו בגרש בודד, למשל case '+':");if(v==null||q.t&&q.t.k=='f')die(l,'אחרי case חייב לבוא ערך שלם קבוע')}if(!ac(':'))die(l,`חסר : אחרי ${d?'default':'case'}`);if(labs.some(x=>x.d==d&&x.v===v))die(l,'אותו case מופיע פעמיים');
+     const z=items[items.length-1];if(z&&!labs.some(x=>x.at==items.length)&&!ends(z))W.push({line:l,msg:`ייתכן שחסר break לפני ה-${d?'default':'case'} הזה. בלי break התוכנית ממשיכה אליו`});labs.push({v,d,at:items.length})}
+    else{if(!labs.length)die(L(),'בתוך switch כל פקודה חייבת להיות אחרי case או default');items.push(st())}}p++;return{n:'switch',e,items,labs,line}}
+  if(k=='break'||k=='continue'){p++;ex(';');return{n:k,line}}
+  if(k=='return'){p++;let e=null;if(!is(';'))e=E();ex(';');return{n:'ret',e,line}}
+  if(k=='case'||k=='default')die(line,`${k} מופיע מחוץ ל-switch`);
+  if(k=='else')prim();
+  if(k=='sizeof'){const e=E();ex(';');return{n:'ex',e,line}}
+  die(line,`${k} לא נתמך בחלון ההרצה הזה`)}
+ const fs=()=>{if(!ac(';'))die(L(),is(',')?'בכותרת של for מפרידים בין החלקים ב-; ולא בפסיק':'בכותרת של for חייבים להיות שני סימני ;')};
+ const ends=s=>['break','continue','ret'].includes(s.n)||s.n=='blk'&&s.a.length&&ends(s.a[s.a.length-1])||s.n=='if'&&s.b&&ends(s.a)&&ends(s.b);
+ while(T[p].k!='eof'){if(isT())top.push(decl());else if(ac(';'));else if(is('}'))die(L(),'יש } מיותר');
+  else if(T[p].k=='id'&&T[p+1].v=='(')die(L(),`לפני ${T[p].v} חסר טיפוס מוחזר (int, double, void), או שהפקודה כתובה מחוץ לפונקציה`);
+  else if(T[p].k=='id'&&T[p+1].k=='id')die(L(),`"${T[p].v}" אינו טיפוס מוכר${near(T[p].v,[...TY])}`);
+  else die(L(),'פקודה מחוץ לפונקציה. פקודות נכתבות בתוך main או בתוך פונקציה אחרת')}
+ return{top,inc,W}}
+
+function near(w,list){const d=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let q=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,q+(a[i-1]!=b[j-1]));q=t}}return m[b.length]};
+ const l=w.toLowerCase();let b=null,s=9;for(const x of list){const k=d(l,x.toLowerCase());if(k<s){s=k;b=x}}return b&&s<=(w.length>4?2:w.length>2?1:0)?`. התכוונתם ל-${b}?`:''}
+
+function fmt(a){const o=[];let l='';for(let i=0;i<a.length;i++){if(a[i]!=37){l+=String.fromCodePoint(a[i]);continue}
+  const m=/^%([-+ 0#]*)(\*|\d+)?(?:\.(\*|\d+)?)?(hh|h|ll|l|L|I64)?([a-zA-Z%\[])?/.exec(String.fromCodePoint(...a.slice(i,i+24)));const dot=m[0].includes('.');
+  if(m[5]=='%'){l+='%';i+=m[0].length-1;continue}if(l){o.push(l);l=''}o.push({fl:m[1],w:m[2],p:dot?(m[3]||'0'):undefined,len:m[4]||'',c:m[5],raw:m[0]});i+=m[0].length-1}if(l)o.push(l);return o}
+const fix=(v,p)=>{const x=v*10**p;if(p<16&&x%1===.5&&v*4096%1===0){const f=Math.floor(x);return((f%2?f+1:f)/10**p).toFixed(p)}return v.toFixed(p)};
+const expo=(v,p)=>v.toExponential(p).replace(/e([+-])(\d)$/,'e$10$2');
+function f1(s,v,w,p){let r,n=false;const c=s.c;
+ if('di'.includes(c)){v=Math.trunc(v);if(!s.len.startsWith('l')&&s.len!='I64')v|=0;n=v<0;r=big(Math.abs(v));if(p!=null)r=r.padStart(p,'0')}
+ else if('uxXo'.includes(c)){if(v<0)v=s.len[0]=='l'?v+2**64:v>>>0;r=c=='u'?big(v):v.toString(c=='o'?8:16);if(c=='X')r=r.toUpperCase()}
+ else if('fFeEgG'.includes(c)){n=v<0||Object.is(v,-0);const a=Math.abs(v);p=p??6;if(!Number.isFinite(v)){r=isNaN(v)?'nan':'inf'}
+  else if(c=='f'||c=='F')r=a<1e21?fix(a,p):BigInt(a)+(p?'.'+'0'.repeat(p):'');else if(c=='e'||c=='E')r=expo(a,p);
+  else{p=p||1;const e=a?+a.toExponential(p-1).split('e')[1]:0;r=e<-4||e>=p?expo(a,p-1).replace(/\.?0+e/,'e'):fix(a,Math.min(100,Math.max(0,p-1-e)));if(r.includes('.')&&!r.includes('e'))r=r.replace(/\.?0+$/,'')}}
+ else if(c=='c')r=v?String.fromCodePoint(v&0x1fffff):'';
+ else if(c=='s')r=p!=null?v.slice(0,p):v;else r=String(v);
+ const sg=n?'-':'dfieg'.includes(c)&&s.fl.includes('+')?'+':'dfieg'.includes(c)&&s.fl.includes(' ')?' ':'';w=w||0;
+ if(s.fl.includes('0')&&!s.fl.includes('-')&&!'cs'.includes(c))return sg+r.padStart(w-sg.length,'0');return s.fl.includes('-')?(sg+r).padEnd(w):(sg+r).padStart(w)}
+const big=v=>v<2**53?String(v):BigInt(v).toString();
+
+function compile(src){
+ const{top,inc,W}=parse(src);const F={},G={},gv=[],gi=[];let R,fn,sc,info={sw:false};
+ const warn=(line,msg)=>{if(!W.some(w=>w.line==line&&w.msg==msg))W.push({line,msg})};
+ // ---- ספרייה
+ const str=(o,line)=>{if(!o)die(line,'ניסיון לקרוא מחרוזת ממצביע ריק');let s='',i=o.i;for(;;i++){const c=o.o.c[i];if(c===undefined)die(line,'המחרוזת לא מסתיימת ב-\\0 או שלא הוכנס לה ערך');if(!c)return s;s+=String.fromCodePoint(c&0x1fffff)}};
+ const put=(o,s,line)=>{const a=[...s].map(c=>c.codePointAt(0));a.push(0);a.forEach((c,j)=>{if(o.i+j>=o.o.c.length)die(line,`אין מספיק מקום במערך ${o.o.name||''} למחרוזת הזו`);o.o.c[o.i+j]=c})};
+ const out=s=>{if(!s)return;R.len+=s.length;if(R.len>200000)die(R.line,'התוכנית הדפיסה יותר מדי. כנראה יש לולאה אינסופית');const l=R.tr[R.tr.length-1];if(l&&'o'in l)l.o+=s;else R.tr.push({o:s})};
+ const pull=()=>{if(R.k>=R.lines.length)throw new Need;const l=R.lines[R.k++];R.tr.push({i:l});R.buf+=l+'\n'};
+ const pk=()=>{while(R.pos>=R.buf.length)pull();return R.buf[R.pos]};
+ const ws=()=>{while(/\s/.test(pk()))R.pos++};
+ const M=(...n)=>n.forEach(x=>{B[x]={t:DBL,a:Math[x].length,h:'math.h',f:Math[x]}});const B={};
+ M('sqrt','sin','cos','tan','log','log10','exp','floor','ceil','pow','atan','asin','acos','atan2');
+ B.fabs={t:DBL,a:1,h:'math.h',f:Math.abs};B.round={t:DBL,a:1,h:'math.h',f:v=>v<0?-Math.round(-v):Math.round(v)};B.trunc={t:DBL,a:1,h:'math.h',f:Math.trunc};B.fmod={t:DBL,a:2,h:'math.h',f:(a,b)=>a%b};
+ B.abs={t:INT,a:1,h:'stdlib.h',f:v=>Math.abs(v|0)};B.rand={t:INT,a:0,h:'stdlib.h',f:()=>(R.seed=(Math.imul(R.seed,1103515245)+12345)&0x7fffffff)>>>8&32767};B.srand={t:VOID,a:1,h:'stdlib.h',f:v=>{R.seed=v|0}};B.time={t:LONG,a:1,h:'time.h',f:()=>R.now};
+ B.exit={t:VOID,a:1,h:'stdlib.h',f:()=>{throw new Exit}};B.system={t:INT,a:1,h:'stdlib.h',f:()=>0};B.fflush={t:INT,a:1,f:()=>0};B.clrscr={t:VOID,a:0,f:()=>0};B.Sleep={t:VOID,a:1,f:()=>0};
+ B.getch=B._getch={t:INT,a:0,f:()=>13};B.getchar={t:INT,a:0,f:()=>{const c=pk();R.pos++;return c.codePointAt(0)}};B.putchar={t:INT,a:1,f:c=>{out(String.fromCodePoint(c&0x1fffff));return c}};
+ B.puts={t:INT,a:1,f:(s)=>{out(str(s,R.line)+'\n');return 0}};B.gets=B.gets_s={t:INT,a:-1,f:o=>{let s='';while(pk()!='\n')s+=R.buf[R.pos++];R.pos++;put(o,s,R.line);return 1}};B.fgets={t:INT,a:3,f:(o,n)=>{let s='';while(s.length<n-1){const c=pk();R.pos++;s+=c;if(c=='\n')break}put(o,s,R.line);return 1}};
+ const S=(n,a,t,f)=>B[n]={t,a,h:'string.h',f};S('strlen',1,INT,s=>str(s,R.line).length);S('strcpy',2,INT,(d,s)=>{put(d,str(s,R.line),R.line);return 1});S('strcat',2,INT,(d,s)=>{put(d,str(d,R.line)+str(s,R.line),R.line);return 1});S('strcmp',2,INT,(a,b)=>{a=str(a,R.line);b=str(b,R.line);return a<b?-1:a>b?1:0});
+ B.atoi={t:INT,a:1,h:'stdlib.h',f:s=>parseInt(str(s,R.line))|0};B.atof={t:DBL,a:1,h:'stdlib.h',f:s=>parseFloat(str(s,R.line))||0};
+ const C=(n,r)=>B[n]={t:INT,a:1,h:'ctype.h',f:c=>r.test(String.fromCharCode(c))?1:0};C('isdigit',/\d/);C('isalpha',/[a-z]/i);C('isalnum',/[a-z\d]/i);C('isupper',/[A-Z]/);C('islower',/[a-z]/);C('isspace',/\s/);
+ B.toupper={t:INT,a:1,h:'ctype.h',f:c=>c>96&&c<123?c-32:c};B.tolower={t:INT,a:1,h:'ctype.h',f:c=>c>64&&c<91?c+32:c};
+ const LIB=['printf','scanf',...Object.keys(B)];
+ // ---- טווחים
+ const look=n=>{for(let i=sc.length-1;i>=0;i--)if(sc[i][n])return sc[i][n];return G[n]};
+ const allv=()=>[...sc.flatMap(s=>Object.keys(s)),...Object.keys(G)];
+ const mk=(t,name)=>({c:new Array(size(t)),name,t});
+ const nz=(o,l,w)=>{const v=o.o.c[o.i];if(v===undefined)unin(o,l);return v};
+ const unin=(o,l)=>{if(o.i<0||o.i>=o.o.c.length)oob(o,l);die(l,o.o.c.length>1?`לתא ${o.i} במערך ${o.o.name} עוד לא הוכנס ערך`:`למשתנה ${o.o.name} עוד לא הוכנס ערך, ומשתמשים בו`)};
+ const oob=(o,l)=>die(l,`חריגה מגבולות ${o.o.c.length>1?`המערך ${o.o.name}: יש בו ${o.o.c.length} תאים (0 עד ${o.o.c.length-1}), והקוד פונה לתא ${o.i}`:`המשתנה ${o.o.name}`}`);
+ const chk=(o,l)=>{if(!o||!o.o)die(l,'גישה לכתובת לא חוקית (מצביע ריק)');if(o.i<0||o.i>=o.o.c.length)oob(o,l);return o};
+ function lv(e,what){const x=X(e);if(!x.lv)die(e.line,what||'בצד שמאל של = חייב להיות משתנה');return x}
+ const val=(e)=>{const x=X(e);if(x.t==VOID)die(e.line,`הפונקציה ${e.f||''} מוגדרת void ולא מחזירה ערך, אז אי אפשר להשתמש בתוצאה שלה`);if(x.user){const f=x.f;return{t:x.t,f:r=>{const v=f(r);if(v===undefined)die(F[e.f].end,`הפונקציה ${e.f} צריכה להחזיר ${tn(x.t)}, אבל הגיעה לסופה בלי return`);return v}}}return x};
+ const nv=e=>{const x=val(e);if(!num(x.t))die(e.line,`כאן צריך מספר, אבל התקבל ${x.t.k=='p'||x.t.k=='a'?'מערך, מחרוזת או כתובת':tn(x.t)}`);return x};
+ const cf=(x,t,line,ctx='')=>{const a=decay(x.t);if(num(t)&&num(a)){if(a==t||a.k=='i'&&t==DBL||x.lit!==undefined&&t==INT&&a==INT)return x.f;const c=conv(t),f=x.f;return r=>c(f(r))}
+  if(t.k=='p'&&a.k=='p')return x.f;if(t.k=='p'&&x.lit===0)return()=>0;die(line,num(t)?`${ctx}אי אפשר להכניס ${x.str?'מחרוזת':'כתובת או מערך'} לתוך ${tn(t)}`:`${ctx}כאן צריך כתובת (${tn(t)}), אבל התקבל ${tn(a)}. אולי חסר &?`)};
+ function X(e){const l=e.line;switch(e.n){
+  case'num':{const v=e.v;return{t:e.t,f:()=>v,lit:v}}
+  case'str':{const o={c:[...e.v,0],name:'',t:CHAR};return{t:{k:'a',of:CHAR,len:e.v.length+1},f:()=>({o,i:0}),str:e.v}}
+  case'id':{const v=look(e.v);if(!v){if(e.v=='NULL')return{t:INT,f:()=>0,lit:0};if(e.v=='true'||e.v=='false')return{t:INT,f:()=>+(e.v=='true'),lit:+(e.v=='true')};if(e.v=='stdin'||e.v=='stdout')return{t:INT,f:()=>0,lit:0};if(e.v=='INT_MAX'||e.v=='INT_MIN'){const n=e.v=='INT_MAX'?2147483647:-2147483648;return{t:INT,f:()=>n}}if(e.v=='M_PI')return{t:DBL,f:()=>Math.PI};
+    if(F[e.v]||B[e.v]||e.v=='printf'||e.v=='scanf')die(l,`${e.v} היא פונקציה. כדי לקרוא לה צריך סוגריים: ${e.v}(...)`);die(l,`המשתנה ${e.v} לא הוגדר${near(e.v,allv())}`)}
+   const s=v.s,g=v.g;const ob=g?()=>gv[s]:r=>r.v[s];
+   if(v.t.k=='a')return{t:v.t,f:r=>({o:ob(r),i:0}),addr:r=>({o:ob(r),i:0})};
+   return{t:v.t,f:g?()=>{const o=gv[s],x=o.c[0];if(x===undefined)unin({o,i:0},l);return x}:r=>{const o=r.v[s],x=o.c[0];if(x===undefined)unin({o,i:0},l);return x},lv:r=>({o:ob(r),i:0}),set:g?(r,x)=>gv[s].c[0]=x:(r,x)=>r.v[s].c[0]=x}}
+  case'idx':{const a=val(e.a),i=nv(e.i);const t=decay(a.t);if(t.k!='p')die(l,'סוגריים מרובעים [] מתאימים רק למערך');if(i.t.k!='i')die(l,'האינדקס של מערך חייב להיות מספר שלם');const z=size(t.to),af=a.f,xf=i.f,inn=a.t.k=='a'&&a.t.len?a.t.len:0;
+   const L=r=>{const b=af(r);if(!b||!b.o)die(l,'גישה לכתובת לא חוקית');const j=xf(r);if(inn&&(j<0||j>=inn)&&t.to.k!='a'||b.i+j*z<0||b.i+j*z>=b.o.c.length)die(l,`חריגה מגבולות המערך ${b.o.name}: האינדקסים החוקיים הם 0 עד ${(inn||b.o.c.length)-1}, והקוד פונה לתא ${j}`);return{o:b.o,i:b.i+j*z}};
+   if(t.to.k=='a')return{t:t.to,f:L,addr:L};return{t:t.to,f:r=>nz(L(r),l),lv:L}}
+  case'un':{if(e.op=='&'){const x=X(e.a);const g=x.lv||x.addr;if(!g)die(l,'הסימן & (כתובת) מתאים רק למשתנה');return{t:ptr(x.t),f:g}}
+   if(e.op=='*'){const x=val(e.a),t=decay(x.t);if(t.k!='p')die(l,'הסימן * לפני שם מתאים רק למצביע');const g=r=>chk(x.f(r),l);if(t.to.k=='a')return{t:t.to,f:g,addr:g};return{t:t.to,f:r=>nz(g(r),l),lv:g}}
+   if(e.op=='!'){const x=val(e.a),f=x.f;return{t:INT,f:r=>f(r)?0:1}}
+   const x=nv(e.a),f=x.f;const t=x.t.k=='f'?x.t:x.t.b<32?INT:x.t;const c=conv(t);if(e.op=='~'){if(t.k!='i')die(l,'~ מתאים רק למספר שלם');return{t,f:r=>~f(r)}}if(e.op=='+')return{t,f};return{t,f:r=>c(-f(r)),lit:x.lit===undefined?undefined:-x.lit}}
+  case'inc':{const x=lv(e.a,`${e.op+e.op} מתאים רק למשתנה`);const d=e.op=='+'?1:-1;if(x.t.k=='p'){const z=size(x.t.to)*d;return{t:x.t,f:r=>{const q=x.lv(r),o=nz(q,l),n={o:o.o,i:o.i+z};q.o.c[q.i]=n;return e.pre?n:o}}}const c=conv(x.t);
+   return{t:x.t,f:r=>{const q=x.lv(r),o=q.o.c[q.i];if(o===undefined)unin(q,l);const n=q.o.c[q.i]=c(o+d);return e.pre?n:o}}}
+  case'asg':{const a=X(e.a);if(!a.lv)die(l,a.t.k=='a'?'אי אפשר להציב לתוך מערך שלם. מציבים לתא, למשל a[0]':'בצד שמאל של = חייב להיות משתנה');
+   if(!e.op){const f=cf(val(e.b),a.t,l),L=a.lv,s=a.set;if(s)return{t:a.t,f:r=>s(r,f(r))};return{t:a.t,f:r=>{const v=f(r),q=L(r);return q.o.c[q.i]=v}}}
+   const b=val(e.b);const op=ar(e.op,a.t,b.t,l,b.lit),c=conv(a.t),L=a.lv,bf=b.f;return{t:a.t,f:r=>{const q=L(r),v=bf(r),o=q.o.c[q.i];if(o===undefined)unin(q,l);return q.o.c[q.i]=c(op.f(o,v))}}}
+  case'comma':{const a=X(e.a),b=X(e.b);return{t:b.t,f:r=>{a.f(r);return b.f(r)}}}
+  case'cond':{const c=val(e.c),a=X(e.a),b=X(e.b);if(num(a.t)&&num(b.t)){const t=a.t.k=='f'||b.t.k=='f'?DBL:a.t.b>b.t.b?a.t:b.t;return{t,f:r=>c.f(r)?a.f(r):b.f(r)}}return{t:decay(a.t),f:r=>c.f(r)?a.f(r):b.f(r)}}
+  case'cast':{const x=val(e.a);if(e.t==VOID)return{t:VOID,f:x.f};if(num(e.t)&&num(x.t)){const c=conv(e.t);return{t:e.t,f:r=>c(x.f(r))}}return{t:e.t,f:x.f}}
+  case'sizeof':{const v=bytes(X(e.a).t);return{t:INT,f:()=>v,lit:v}}
+  case'bin':{const a=val(e.a),b=val(e.b),x=a.f,y=b.f;if(e.op=='&&')return{t:INT,f:r=>x(r)&&y(r)?1:0};if(e.op=='||')return{t:INT,f:r=>x(r)||y(r)?1:0};
+   if(e.a.n=='bin'&&['<','>','<=','>='].includes(e.a.op)&&['<','>','<=','>='].includes(e.op))warn(l,'תנאי כפול כמו a < b < c לא עובד ב-C. כתבו a < b && b < c');
+   const o=ar(e.op,a.t,b.t,l,b.lit),f=o.f;return{t:o.t,f:r=>f(x(r),y(r))}}
+  case'call':return call(e);
+  case'list':die(l,'רשימת ערכים ב-{ } מתאימה רק לאתחול של מערך')}}
+ function ar(op,ta,tb,l,lb){ta=decay(ta);tb=decay(tb);const cmp={'<':(a,b)=>a<b?1:0,'>':(a,b)=>a>b?1:0,'<=':(a,b)=>a<=b?1:0,'>=':(a,b)=>a>=b?1:0,'==':(a,b)=>a===b?1:0,'!=':(a,b)=>a!==b?1:0}[op];
+  if(ta.k=='p'||tb.k=='p'){if(cmp){const n=(a,b)=>a&&b&&a.o&&b.o;if(op=='=='||op=='!='){const q=op=='=='?1:0;return{t:INT,f:(a,b)=>(n(a,b)?a.o==b.o&&a.i==b.i:!a&&!b)?q:1-q}}return{t:INT,f:(a,b)=>cmp(a.i,b.i)}}
+   if((op=='+'||op=='-')&&ta.k=='p'&&tb.k=='i'){const z=size(ta.to)*(op=='+'?1:-1);return{t:ta,f:(a,b)=>({o:a.o,i:a.i+b*z})}}if(op=='+'&&tb.k=='p'&&ta.k=='i'){const z=size(tb.to);return{t:tb,f:(a,b)=>({o:b.o,i:b.i+a*z})}}
+   if(op=='-'&&ta.k=='p'&&tb.k=='p'){const z=size(ta.to);return{t:INT,f:(a,b)=>(a.i-b.i)/z}}die(l,`אי אפשר לבצע ${op} על מערך או כתובת`)}
+  if(!num(ta)||!num(tb))die(l,`אי אפשר לבצע ${op} על הערכים האלה`);
+  const fl=ta.k=='f'||tb.k=='f';const t=fl?(ta==FLT&&tb==FLT||ta==FLT&&tb.k=='i'||tb==FLT&&ta.k=='i'?FLT:DBL):ta.b==64||tb.b==64?(ta.b==64&&!ta.s||tb.b==64&&!tb.s?ULONG:LONG):ta==UINT||tb==UINT?UINT:INT;const c=conv(t);
+  if(cmp)return{t:INT,f:t==UINT?(a,b)=>cmp(a>>>0,b>>>0):cmp};
+  if(['%','&','|','^','<<','>>'].includes(op)&&fl)die(l,op=='%'?'השארית % פועלת רק על מספרים שלמים':`${op} פועל רק על מספרים שלמים`);
+  if((op=='/'||op=='%')&&lb===0&&!fl)die(l,'חלוקה באפס');
+  const z=b=>{if(b===0)die(R.line,'חלוקה באפס בזמן הריצה')};
+  const i32=t.k=='i'&&t.b==32;
+  const f={'+':t==DBL?(a,b)=>a+b:t==INT?(a,b)=>a+b|0:(a,b)=>c(a+b),'-':t==DBL?(a,b)=>a-b:t==INT?(a,b)=>a-b|0:(a,b)=>c(a-b),'*':t==DBL?(a,b)=>a*b:i32?(a,b)=>c(Math.imul(a,b)):(a,b)=>c(a*b),
+   '/':fl?(a,b)=>c(a/b):(a,b)=>{z(b);return c(Math.trunc(a/b))},'%':(a,b)=>{z(b);return c(a%b)},'&':(a,b)=>c(a&b),'|':(a,b)=>c(a|b),'^':(a,b)=>c(a^b),'<<':i32?(a,b)=>c(a<<b):(a,b)=>c(a*2**b),'>>':i32?(a,b)=>t.s?a>>b:a>>>b:(a,b)=>Math.floor(a/2**b)}[op];
+  return{t,f}}
+ const io=l=>{if(!inc.includes('stdio.h'))die(l,'כדי להשתמש ב-printf וב-scanf צריך להוסיף בראש התוכנית: #include <stdio.h>')};
+ function call(e){const l=e.line,n=e.f,u=F[n];
+  if(u){if(u.pos>curpos&&!u.proto){if(u.t!=INT)die(l,`הפונקציה ${n} מוגדרת אחרי המקום שקוראים לה. הזיזו אותה למעלה או הוסיפו הצהרה בראש התוכנית`);warn(l,`הפונקציה ${n} מוגדרת אחרי המקום שקוראים לה. עדיף להגדיר אותה קודם או להוסיף הצהרה`)}
+   if(!u.body)die(l,`הפונקציה ${n} הוצהרה אבל לא נכתב לה גוף`);
+   if(e.args.length!=u.ps.length&&!(u.knr))die(l,`הפונקציה ${n} מקבלת ${u.ps.length} פרמטרים, אבל בקריאה נשלחו ${e.args.length}`);if(u.knr&&e.args.length)die(l,`הפונקציה ${n} לא מקבלת פרמטרים, אבל נשלחו אליה ערכים`);
+   const as=e.args.map((a,i)=>cf(val(a),u.ps[i].t,l,`בפרמטר ${i+1} של ${n}: `));return{t:u.t,user:1,f:r=>{const a=new Array(as.length);for(let i=0;i<a.length;i++)a[i]=as[i](r);R.line=l;return invoke(u,a,l)}}}
+  const vv=look(n);if(vv)die(l,`${n} הוא משתנה ולא פונקציה. אם התכוונתם לכפל, כתבו *`);
+  if(n=='printf'){io(l);const a=e.args[0];if(!a)die(l,'ל-printf חייבים לשלוח מחרוזת');if(a.n!='str')die(l,'הפרמטר הראשון של printf צריך להיות מחרוזת בתוך " "');
+   const s=fmt(a.v),xs=e.args.slice(1).map(val);let i=0;for(const q of s){if(typeof q=='string')continue;const fx=q.raw;if(!q.c||!'diuxXofFeEgGcsp'.includes(q.c))die(l,`התבנית ${fx} ב-printf לא מוכרת. לסימן אחוז רגיל כתבו %%`);
+     if(q.w=='*')i++;if(q.p=='*')i++;const x=xs[i];if(!x)die(l,`ב-printf יש יותר תבניות (${fx}) מאשר ערכים אחרי הפסיק`);const t=decay(x.t);q.a=i++;
+     if('diuxXoc'.includes(q.c)&&t.k!='i')die(l,`התבנית ${fx} מתאימה למספר שלם, אבל הערך הוא ${t.k=='f'?`${tn(t)}. השתמשו ב-%f או ב-%.2f`:'מחרוזת או כתובת'+(t.k=='p'&&t.to.b==8?'. השתמשו ב-%s':'. אולי יש & מיותר?')}`);
+     if('fFeEgG'.includes(q.c)&&t.k!='f')die(l,`התבנית ${fx} מתאימה למספר ממשי, אבל הערך הוא ${t.k=='i'?tn(t)+'. השתמשו ב-%d':'כתובת'}`);
+     if(q.c=='s'&&!(t.k=='p'&&t.to.k=='i'&&t.to.b==8))die(l,`התבנית ${fx} מתאימה למחרוזת, אבל הערך הוא ${tn(t)}`);if(q.c=='d'&&t.b==64&&!q.len)warn(l,'לערך מטיפוס long מתאימה התבנית %ld')}
+   if(i<xs.length)warn(l,'ב-printf יש יותר ערכים מתבניות (%). חלק מהערכים לא יודפסו');
+   return{t:INT,f:r=>{const v=xs.map(x=>x.f(r));R.line=l;let o='';for(const q of s){if(typeof q=='string'){o+=q;continue}let j=q.a,w=q.w,p=q.p,fl=q;if(p=='*')p=v[--j];if(w=='*'){w=v[--j];if(w<0){w=-w;fl={...q,fl:q.fl+'-'}}}const x=v[q.a];o+=q.c=='p'?'0x7ffe'+(1000+(x.i||0)*4):f1(fl,q.c=='s'?str(x,l):x,+w||0,p==null?null:+p)}out(o);return o.length}}}
+  if(n=='scanf'||n=='scanf_s'){io(l);const a=e.args[0];if(!a||a.n!='str')die(l,'הפרמטר הראשון של scanf צריך להיות מחרוזת בתוך " ", למשל "%d"');if(a.v.includes(10))warn(l,'אין צורך ב-\\n בתוך scanf. הוא גורם לתוכנית לחכות לקלט נוסף');
+   const s=fmt(a.v);let i=1;for(const q of s){if(typeof q=='string'){if(q.trim())warn(l,`בתוך scanf כותבים רק תבניות. הטקסט "${q.trim()}" יידרש מהמשתמש בקלט`);continue}if(!q.c||!'diufeEgGcsx'.includes(q.c)||q.p!=null)die(l,`התבנית ${q.raw} ב-scanf לא תקינה`);const g=e.args[i];if(!g)die(l,`ב-scanf חסר משתנה לתבנית ${q.raw}`);
+     let x;try{x=X(g)}catch(z){throw z}const t=decay(x.t);if(t.k!='p')die(l,`ב-scanf חסר & לפני ${g.v||'המשתנה'}. כתבו &${g.v||'x'}`);const to=t.to.k=='a'?t.to.of:t.to;q.x=x;q.to=to;i++;if(n=='scanf_s'&&'cs'.includes(q.c)&&e.args[i])i++;
+     if('diux'.includes(q.c)){if(to.k!='i')die(l,`המשתנה הוא ${tn(to)}, ולכן ב-scanf צריך ${to==FLT?'%f':to==DBL?'%lf':'תבנית אחרת'} ולא ${q.raw}`);if(to.b==8)die(l,`לקליטת תו משתמשים ב-%c ולא ב-${q.raw}`)}
+     if('feEgG'.includes(q.c)){const w=q.len=='l'?DBL:FLT;if(to!=w)die(l,`המשתנה הוא ${tn(to)}, ולכן ב-scanf צריך ${to==DBL?'%lf':to==FLT?'%f':'%d'} ולא ${q.raw}`)}
+     if('cs'.includes(q.c)&&to.b!=8)die(l,`${q.raw} מתאים למשתנה מטיפוס char, אבל כאן ${tn(to)}`)}
+   if(e.args.length>i)warn(l,'ב-scanf יש יותר משתנים מתבניות');
+   return{t:INT,f:r=>{let c=0;R.line=l;for(const q of s){if(typeof q=='string'){for(const ch of q){if(/\s/.test(ch)){if(R.pos<R.buf.length||q!=s[s.length-1])ws()}else{if(pk()!=ch)return c;R.pos++}}continue}const o=chk(q.x.f(r),l);
+      if(q.c=='c'){o.o.c[o.i]=pk().codePointAt(0);R.pos++;c++;continue}ws();if(q.c=='s'){let w='';while(!/\s/.test(pk()))w+=R.buf[R.pos++];put(o,w,l);c++;continue}
+      const m=('fegEG'.includes(q.c)?/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/:q.c=='x'?/^(0x)?[\da-f]+/i:/^[+-]?\d+/).exec(R.buf.slice(R.pos));if(!m){R.bad=(R.bad||0)+1;return c}R.pos+=m[0].length;o.o.c[o.i]=conv(q.to)(q.c=='x'?parseInt(m[0],16):Number(m[0]));c++}return c}}}
+  const b=B[n];if(!b)die(l,`הפונקציה ${n} לא הוגדרה${near(n,[...Object.keys(F),...LIB])}`);
+  if(b.a>=0&&e.args.length!=b.a)die(l,`הפונקציה ${n} מקבלת ${b.a} פרמטרים, אבל נשלחו ${e.args.length}`);if(b.h&&!inc.includes(b.h))warn(l,`כדי להשתמש ב-${n} צריך להוסיף #include <${b.h}>`);
+  const xs=e.args.map(val);if(b.h=='math.h'||b.h=='ctype.h'||n=='abs')xs.forEach(x=>{if(!num(x.t))die(l,`הפונקציה ${n} מקבלת מספר`)});if(b.h=='string.h'||n=='puts')xs.forEach(x=>{if(num(x.t))die(l,`הפונקציה ${n} מקבלת מחרוזת`)});const c=conv(b.t),f=b.f;return{t:b.t,f:r=>{const a=xs.map(x=>x.f(r));R.line=l;return c(f(...a))}}}
+ function invoke(u,a,l){if(R.stack.length>1500)die(l,`הפונקציה ${u.name} קוראת לעצמה בלי סוף. בדקו את תנאי העצירה`);
+  const fr={v:new Array(u.slots.length),u,ret:undefined};for(let i=0;i<a.length;i++)fr.v[i]={c:[a[i]],name:u.ps[i].name,t:u.ps[i].t};const rec=R.calls.length<5000?{n:u.name,a:[...a]}:null;if(rec)R.calls.push(rec);
+  R.stack.push(fr);u.run(fr);R.stack.pop();if(rec)rec.r=fr.ret;R.line=l;return fr.ret}
+ // ---- פקודות: 0 רגיל, 1 break, 2 continue, 3 return
+ const tick=line=>{R.line=line;if((++R.s&65535)==0&&(R.s>4e7||Date.now()>R.dead))die(line,'התוכנית רצה יותר מדי זמן. כנראה יש כאן לולאה אינסופית: בדקו שהתנאי שלה מתישהו נעשה שקר');};
+ const snap=line=>{if(R.trace.length>=2000){R.cut=true;return}R.trace.push({line,out:R.len,k:R.k,fr:R.stack.map(f=>({n:f.u.name,v:f.v.map((o,i)=>o&&[o.name,sh(o,f.u.slots[i].t)]).filter(Boolean)}))})};
+ const s1=(v,t)=>v===undefined?'?':t.k=='p'?(v&&v.o?'→ '+(v.o.name||'"…"')+(v.o.c.length>1?`[${v.i}]`:''):'NULL'):t.k=='i'&&t.b==8?(v>31?`'${String.fromCodePoint(v)}'`:String(v)):t.k=='f'?String(+v.toPrecision(7)):big2(v);const big2=v=>String(v);
+ const sh=(o,t)=>{if(t.k!='a')return s1(o.c[0],t);let b=t;while(b.k=='a')b=b.of;return'{'+o.c.slice(0,24).map(v=>s1(v,b)).join(', ')+(o.c.length>24?', …':'')+'}'};
+ const S1=(s,...x)=>{const f=st(s,...x),l=s.line;if(s.n=='blk'||s.n=='nop')return f;return r=>{tick(l);if(R.trace)snap(l);return f(r)}};
+ function dv(d,line){if(G[d.name]&&!sc.length)die(d.line,`${d.name} הוגדר פעמיים`);if(sc.length&&sc[sc.length-1][d.name])die(d.line,`המשתנה ${d.name} כבר הוגדר בבלוק הזה`);
+  const g=!sc.length||d.st;let s;if(g){s=gv.length;gv.push(null)}else{s=fn.slots.length;fn.slots.push({name:d.name,t:d.t})}
+  const ini=d.init,t=d.t;let f=null;
+  const reg=()=>{const o={t,s,g};if(sc.length)sc[sc.length-1][d.name]=o;else G[d.name]=o};
+  if(t.k=='a'){reg();if(ini){const z=size(t);let b=t;while(b.k=='a')b=b.of;const set=[];
+     if(ini.n=='str'){if(b.b!=8)die(d.line,'מחרוזת מתאימה רק למערך של char');if(ini.v.length>z)die(d.line,`המחרוזת ארוכה מדי למערך ${d.name}`);ini.v.forEach((c,i)=>set.push([i,()=>c]))}
+     else if(ini.n!='list')die(d.line,`מערך מאתחלים ב-{ }, למשל {1, 2, 3}`);
+     else{const go=(li,ty,at)=>{let k=at;for(const e of li.a){if(e.n=='list'){if(ty.of.k!='a')die(e.line,'יותר מדי סוגריים מסולסלים באתחול');go(e,ty.of,k);k+=size(ty.of)}else if(e.n=='str'&&ty.of.k=='a'){e.v.forEach((c,i)=>set.push([k+i,()=>c]));k+=size(ty.of)}else{set.push([k,cf(val(e),b,e.line)]);k++}if(k>at+size(ty))die(e.line,`יש יותר ערכים מהגודל של המערך ${d.name}`)}};go(ini,t,0)}
+     f=(r,o)=>{o.c.fill(b.k=='p'?0:0);for(const[i,q]of set)o.c[i]=q(r)}}}
+  else{if(ini&&ini.n=='list')die(d.line,`${d.name} הוא משתנה רגיל ולא מערך`);if(ini){const q=cf(val(ini),t,d.line);f=(r,o)=>{o.c[0]=q(r)}}reg()}
+  if(g){gi.push(()=>{const o=gv[s]=mk(t,d.name);o.c.fill(0);if(f)f(null,o)});return null}
+  return r=>{const o=mk(t,d.name);if(f)f(r,o);r.v[s]=o}}
+ function body(a,lo,sw){const fs=a.map(s=>S1(s,lo,sw)),n=fs.length;return r=>{for(let i=0;i<n;i++){const k=fs[i](r);if(k)return k}return 0}}
+ const scoped=g=>{sc.push({});const a=fn.slots.length;const f=g();const b=fn.slots.length;sc.pop();return a==b?f:r=>{const k=f(r);for(let i=a;i<b;i++)r.v[i]=undefined;return k}};
+ const cnd=(e,w)=>{if(e.n=='asg'&&!e.op)warn(e.line,`בתנאי של ${w} כתוב = (הצבה). להשוואה משתמשים ב-==`);const x=val(e);if(x.str)die(e.line,'מחרוזת לא יכולה לשמש תנאי');return x.f};
+ function st(s,lo,sw){const l=s.line;switch(s.n){
+  case'nop':return()=>0;
+  case'blk':return scoped(()=>body(s.a,lo,sw));
+  case'fn':{proto(s);return()=>0}
+  case'decl':{const fs=s.ds.map(d=>dv(d,l)).filter(Boolean);return r=>{for(const f of fs)f(r);return 0}}
+  case'ex':{if(s.e.n=='bin'&&['==','<','>','+','-','*','/'].includes(s.e.op)||s.e.n=='id'&&look(s.e.v))warn(l,s.e.op=='=='?'== היא השוואה. להצבה משתמשים ב-=':'השורה הזו מחשבת ערך ולא עושה איתו כלום');
+    if(s.e.n=='id'&&F[s.e.v])die(l,`כדי לקרוא לפונקציה ${s.e.v} צריך סוגריים: ${s.e.v}();`);const x=X(s.e);const f=x.f;return r=>{f(r);return 0}}
+  case'if':{const c=cnd(s.c,'if'),a=S1(s.a,lo,sw),b=s.b&&S1(s.b,lo,sw);return r=>c(r)?a(r):b?b(r):0}
+  case'loop':return scoped(()=>{const i=s.i&&st(s.i),c=s.c&&cnd(s.c,s.isFor?'for':'while'),q=s.s&&X(s.s).f,b=S1(s.b,1,sw);return r=>{if(i)i(r);let first=s.post;for(;;){if(!first){R.line=l;if(c&&!c(r))break}first=0;const k=b(r);if(k==1)break;if(k==3)return 3;tick(l);if(R.trace)snap(l);if(q)q(r);if(s.post&&!c(r))break}return 0}});
+  case'switch':return info.sw=true,scoped(()=>{const e=nv(s.e);if(e.t.k!='i')die(l,'switch פועל רק על מספר שלם או תו (char)');const m=new Map;let d=-1;s.labs.forEach(x=>x.d?d=x.at:m.set(x.v,x.at));const fs=s.items.map(x=>S1(x,lo,1));return r=>{let i=m.get(e.f(r))??d;if(i<0)return 0;for(;i<fs.length;i++){const k=fs[i](r);if(k==1)return 0;if(k)return k}return 0}});
+  case'break':if(!lo&&!sw)die(l,'break מותר רק בתוך לולאה או switch');return()=>1;
+  case'continue':if(!lo)die(l,'continue מותר רק בתוך לולאה');return()=>2;
+  case'ret':{const t=fn.t;if(!s.e){if(t!=VOID&&fn.name!='main')die(l,`הפונקציה ${fn.name} צריכה להחזיר ערך מטיפוס ${tn(t)}, אבל אחרי return לא כתוב ערך`);return()=>3}
+    if(t==VOID){if(fn.name=='main'){val(s.e);return()=>3}die(l,`הפונקציה ${fn.name} היא void, ולכן אסור לה להחזיר ערך. שנו את void לטיפוס המתאים`)}const f=cf(val(s.e),t,l);return r=>{r.ret=f(r);return 3}}}
+  die(l,'פקודה לא נתמכת')}
+ let curpos=0;
+ function proto(f){const o=F[f.name];if(o&&!o.body&&f.body){}if(o&&o!==f){if(o.body&&f.body)die(f.line,`הפונקציה ${f.name} הוגדרה פעמיים`);if(o.t!=f.t&&tn(o.t)!=tn(f.t)||!o.knr&&!f.knr&&o.ps.length!=f.ps.length||o.ps.some((p,i)=>f.ps[i]&&tn(p.t)!=tn(f.ps[i].t)))die(f.line,`ההצהרה על ${f.name} לא תואמת להגדרה שלה`);if(f.body){f.protoPos=o.pos;f.proto=1;F[f.name]=f}else o.proto=1}else F[f.name]=f}
+ for(const d of top)if(d.n=='fn'){if(['printf','scanf'].includes(d.name))die(d.line,`${d.name} היא פונקציה קיימת. בחרו שם אחר`);proto(d)}
+ sc=[];
+ for(const d of top){if(d.n=='decl'){d.ds.forEach(x=>{if(F[x.name])die(x.line,`השם ${x.name} כבר משמש לפונקציה`);dv(x)});continue}if(!d.body)continue;fn=d;d.slots=[];curpos=d.pos;sc=[{}];d.ps.forEach(p=>{if(sc[0][p.name])die(p.line,`הפרמטר ${p.name} מופיע פעמיים`);sc[0][p.name]={t:p.t,s:d.slots.length};d.slots.push({name:p.name,t:p.t})});
+  const redeclare=d.body.a.find(s=>s.n=='decl'&&s.ds.some(x=>d.ps.some(p=>p.name==x.name)));if(redeclare){const x=redeclare.ds.find(x=>d.ps.some(p=>p.name==x.name));die(x.line,`${x.name} כבר מוגדר כפרמטר של ${d.name}. לא מגדירים אותו שוב`)}
+  d.run=body(d.body.a,0,0);
+  if(d.t!=VOID&&d.name!='main'&&!hasRet(d.body))warn(d.line,`הפונקציה ${d.name} מוגדרת ${tn(d.t)} אבל אין בה return עם ערך`);sc=[]}
+ function hasRet(s){if(!s)return false;if(s.n=='ret')return!!s.e;return[s.a,s.b].flat().concat(s.items||[]).some(x=>x&&x.n&&hasRet(x))}
+ const user=Object.values(F).filter(f=>f.body&&f.name!='main').map(f=>({name:f.name,ret:f.t,ps:f.ps.map(p=>p.t),line:f.line}));
+ const boot=(lines,o={})=>{R={tr:[],len:0,lines,k:0,buf:'',pos:0,s:0,dead:Date.now()+(o.ms||2500),stack:[],calls:[],trace:o.trace?[]:null,seed:o.seed||1,now:o.now||1.8e9,line:0};gi.forEach(f=>f())};
+ const go=f=>{let status='done',err=null,ret;try{ret=f()}catch(e){if(e instanceof Need)status='need';else if(e instanceof Exit);else if(e instanceof CErr){status='err';err={line:e.line||R.line,msg:e.message}}else if(e instanceof RangeError){status='err';err={line:R.line,msg:'הפונקציה קוראת לעצמה בלי סוף. בדקו את תנאי העצירה'}}else throw e}
+  return{status,err,ret,tr:R.tr,out:R.tr.map(x=>x.o||'').join(''),calls:R.calls,trace:R.trace,cut:R.cut,bad:R.bad}};
+ return{warns:W,user,hasSwitch:info.sw,hasMain:!!(F.main&&F.main.body),
+  run(lines=[],o){if(!this.hasMain)return{status:'err',err:{line:1,msg:F.Main||F.MAIN?'השם הנכון הוא main באותיות קטנות':'אין בתוכנית פונקציה main. בלעדיה אין מאיפה להתחיל לרוץ'},tr:[],out:'',calls:[],trace:null};boot(lines,o);return go(()=>invoke(F.main,[],F.main.line))},
+  call(n,a){boot([],{ms:800});const u=F[n];return go(()=>invoke(u,a.map((v,i)=>conv(u.ps[i].t)(v)),u.line))}}}
+return{compile,CErr}})();
+
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const C=s=>`<code dir="ltr">${esc(s)}</code>`,P=s=>`<pre dir="ltr">${esc(s)}</pre>`;
+const start=(b='',m='')=>`#include <stdio.h>\n\n${b||'// כתבו כאן את הפונקציה\n'}\n\nint main()\n{\n${m||'    // קראו כאן לפונקציה והדפיסו את התוצאה\n'}\n    return 0;\n}\n`;
+/* ---- בדיקות אוטומטיות: כל בדיקה מחזירה רשימת {ok,t,note} */
+const R=(ok,t,note)=>({ok:!!ok,t,note:ok?'':note||''});
+const nums=s=>(s.match(/-?\d+(\.\d+)?/g)||[]).map(Number),near=(a,b)=>Math.abs(a-b)<.011;
+const has=(o,v)=>nums(o).some(x=>near(x,v)),seq=(a,b)=>{let i=0;for(const x of a)if(i<b.length&&near(x,b[i]))i++;return i==b.length};
+const pick=(p,n,ret=1)=>p.user.filter(f=>f.ps.length==n&&f.ps.every(t=>t.k!='p')&&(!ret||f.ret.k=='i'||f.ret.k=='f'));
+const got=r=>r.err?r.err.msg:r.ret===undefined?'לא הוחזר ערך':`התקבל ${+(+r.ret).toPrecision(8)}`;
+const noFn=(p,n,w)=>R(0,`יש פונקציה ש${w}`,!p.user.length?'עדיין אין בתוכנית פונקציה חוץ מ-main.':p.user.some(f=>f.ret.k=='v')?'הפונקציה היא void ולכן לא מחזירה ערך. שנו את הטיפוס המוחזר והוסיפו return.':`הפונקציה צריכה לקבל ${n==1?'פרמטר אחד':n+' פרמטרים'}.`);
+const factT=p=>{const c=pick(p,1);if(!c.length)return[noFn(p,1,'מקבלת מספר ומחזירה את העצרת שלו')];
+ const T=[[1,1],[5,120],[7,5040]],f=c.find(f=>T.every(([a,b])=>p.call(f.name,[a]).ret===b))||c[0];const five=p.call(f.name,[5]).ret;
+ const tip=five===0?' המשתנה שצובר את המכפלה כנראה התחיל מ-0.':five===24?' נראה שהלולאה נעצרת סיבוב אחד מוקדם מדי.':five===15?' זה הסכום ולא המכפלה.':'';
+ return[...T.map(([a,b])=>{const r=p.call(f.name,[a]);return R(r.ret===b,`${f.name}(${a}) מחזירה ${b}`,got(r)+'.'+(a==5?tip:''))}),Object.assign(R(p.call(f.name,[0]).ret===1,`בונוס: ${f.name}(0) מחזירה 1`,got(p.call(f.name,[0]))+'. לפי ההגדרה, 0! שווה 1.'),{f,bonus:1})]};
+const called=(r,n)=>r.calls.some(c=>c.n==n);
+const CK={
+2:p=>{const a=factT(p),f=a[a.length-1].f;if(f){const r=p.run(['5','5','5']);a.push(R(called(r,f.name),`main קוראת לפונקציה ${f.name}`,r.err?r.err.msg:'הפונקציה כתובה, אבל אף אחד לא קורא לה.'))}return a},
+4:p=>{const r=p.run(['10','10']),L=r.out.split('\n').map(nums),a=[];const fs=p.user;a.push(R(fs.length,'יש פונקציה נפרדת שמדפיסה את הלוח','עדיין אין בתוכנית פונקציה חוץ מ-main.'));if(fs.length)a.push(R(fs.some(f=>called(r,f.name)),'main קוראת לפונקציה','הפונקציה לא נקראת מ-main.'));
+ const all=nums(r.out);let miss=0,row=0;for(let i=1;i<=10;i++){const w=[];for(let j=1;j<=10;j++)w.push(i*j);if(!L.some(l=>l.slice(-10).join()==w.join()))miss=miss||i;else row++}
+ let tr=0;for(let i=0;i+2<all.length;i++)if(all[i]*all[i+1]==all[i+2])tr++;const ok=!miss||new Set(r.out.match(/\d+\D+\d+\D+\d+/g)||[]).size>=100&&tr>=100;
+ a.push(R(ok&&!r.err,'הפלט הוא לוח כפל מלא, 10 על 10',r.err?r.err.msg:!r.out.trim()?'התוכנית לא הדפיסה כלום.':row?`שורה ${miss} לא נכונה או חסרה.`:all.length>=100?'המספרים לא מסודרים ב-10 שורות של 10. בדקו איפה כתוב \\n.':'לא נמצאו 10 שורות עם 10 מכפלות בכל אחת.'));return a},
+5:p=>{const c=pick(p,1),a=[],T=[[0,32],[100,212],[37,98.6],[-40,-40]];if(!c.length)a.push(noFn(p,1,'מקבלת צלזיוס ומחזירה פרנהייט'));else{const f=c.find(f=>near(p.call(f.name,[100]).ret,212))||c[0];
+  const h=near(p.call(f.name,[100]).ret,132)?' הביטוי 9/5 הוא חלוקה של שלמים ושווה 1.':'';T.forEach(([x,y])=>{const r=p.call(f.name,[x]);a.push(R(near(r.ret,y),`${f.name}(${x}) מחזירה ${y}`,got(r)+'.'+h+(x==37&&!h&&(f.ret.k=='i'||f.ps[0].k=='i')?' מעלות הן מספר ממשי, אז השתמשו ב-double ולא ב-int.':'')))})}
+ const r=p.run(['25','25','25']);a.push(R(has(r.out,77),'התוכנית קולטת 25 מעלות ומדפיסה 77',r.err?r.err.msg:r.out?'הפלט היה: '+r.out.trim().slice(0,80):'התוכנית לא הדפיסה כלום.'));if(c.length)a.push(R(c.some(f=>called(r,f.name)),'main קוראת לפונקציה','החישוב לא עבר דרך הפונקציה.'));return a},
+7:p=>{const f=p.user.find(f=>f.name=='max'),a=[];if(!f||f.ps.length!=2||f.ret.k=='v')return[R(0,'יש פונקציה בשם max שמקבלת שני שלמים ומחזירה שלם',!f?'לא נמצאה פונקציה בשם max.':f.ret.k=='v'?'max היא void ולכן לא מחזירה ערך.':'max צריכה לקבל שני פרמטרים.')];
+ [[3,7],[9,2],[5,5],[-4,-9]].forEach(x=>{const r=p.call('max',x);a.push(R(r.ret===Math.max(...x),`max(${x.join(', ')}) מחזירה ${Math.max(...x)}`,got(r)+'.'))});
+ const v=[12,45,83,7,21,66,-5,-8,90,14,31,32,77,70,18,59,4,3,-60,28];let r=p.run(v.map(String));if(r.status=='need'){const q=p.run(['10',...v.map(String)]);if(q.status=='done')r=q}const m=r.calls.filter(c=>c.n=='max');
+ a.push(R(m.length==10,'התוכנית קוראת ל-max עבור 10 זוגות',r.err?r.err.msg:`הפונקציה max נקראה ${m.length} פעמים.`+(r.status=='need'?' התוכנית ביקשה יותר מ-20 מספרים.':'')));
+ a.push(R(m.length&&seq(nums(r.out),m.map(c=>c.r)),'הערך הגדול של כל זוג מודפס','לא כל התוצאות מופיעות בפלט.'));return a},
+8:p=>{const a=factT(p),l=a[a.length-1];if(!l.f)return a;const r=p.run([]),c=r.calls.filter(c=>c.n==l.f.name).map(c=>c.a[0]);a.push(R([1,2,3,4,5,6,7].every(n=>c.includes(n)),`main קוראת ל-${l.f.name} עבור 1 עד 7`,r.status=='need'?'התוכנית מחכה לקלט. כאן אין צורך ב-scanf, הלולאה עוברת על המספרים בעצמה.':r.err?r.err.msg:`הקריאות היו עבור: ${[...new Set(c)].join(', ')||'אף מספר'}.`));
+ a.push(R(seq(nums(r.out),[1,2,6,24,120,720,5040]),'שבע התוצאות מודפסות לפי הסדר','הפלט צריך לכלול את 1, 2, 6, 24, 120, 720, 5040.'));return a},
+9:p=>{const a=[],W=[[12,'חיבור'],[7,'חיסור'],[23.75,'כפל'],[3.8,'חילוק']],c=pick(p,2),X=[9.5,2.5];
+ W.forEach(([v,n])=>{const f=c.find(f=>near(p.call(f.name,X).ret,v));a.push(R(f,`פונקציית ${n}: עבור 9.5 ו-2.5 מחזירה ${v}`,c.some(f=>f.ps.some(t=>t.k=='i')||f.ret.k=='i')?'יש פונקציות שמוגדרות עם int. מספרים ממשיים דורשים double.':'לא נמצאה פונקציה כזו עם שני פרמטרים וערך מוחזר.'))});
+ a.push(R(p.hasSwitch,'הבחירה נעשית ב-switch-case','בתוכנית אין switch.'));
+ let best=0,b;for(const s of[['1','2','3','4'],['+','-','*','/']])for(const o of[0,1,2]){let k=0;const rs=s.map((q,i)=>{const r=p.run(o==1?[q,'9.5','2.5']:o==2?['9.5',q,'2.5']:['9.5','2.5',q]);if(has(r.out,W[i][0])&&r.status!='err')k++;return r});if(k>best||!b){best=k;b=rs}}
+ a.push(R(best==4,'הרצה מלאה: ארבע הפעולות מדפיסות תוצאה נכונה',(b.find(r=>r.err)?.err.msg||`${best} מתוך 4 פעולות עבדו.`)+' הבדיקה מנסה בחירה לפי 1 עד 4 ולפי הסימנים + - * /. אם קלטתם תו, כתבו רווח לפני %c.'));
+ if(best==4){const z=[['1','2','3','4'],['+','-','*','/']].flatMap(s=>[['9.5','0',s[3]],[s[3],'9.5','0']]).map(l=>p.run(l));a.push({...R(!z.some(r=>/inf|nan/.test(r.out)),'בונוס: התוכנית מטפלת בחלוקה באפס','כשהמספר השני הוא 0 מודפס inf. אפשר לבדוק את זה לפני החלוקה.'),bonus:1})}return a}};
+/* ---- השאלות */
+const Q=[
+{k:'read',s:'power',h:'הסבר מה תפקידה של הפונקציה הנתונה.',x:'<p>הפונקציה '+C('power')+' נמצאת בעורך. הוספנו לה main קצרה כדי שאפשר יהיה להריץ אותה. שנו את המספרים בקריאה ובדקו מה חוזר.</p>',
+ pr:[['מה מחזירה power(2, 5)?',32,'עברו בלולאה סיבוב אחר סיבוב ורשמו את result.'],['כמה פעמים מתבצעת הלולאה בקריאה power(3, 4)?',4,'i מתחיל ב-0 והתנאי הוא i < b.'],['מה מחזירה power(7, 0)?',1,'האם הלולאה מתבצעת בכלל כש-b שווה 0?']],
+ c:start('int power(int a, int b)\n{\n    int result = 1, i;\n    for (i = 0; i < b; ++i)\n        result *= a;\n    return result;\n}','    printf("%d\\n", power(2, 3));'),
+ hs:['הפקודה '+C('result *= a')+' היא קיצור של '+C('result = result * a')+'.','הכינו טבלת מעקב עבור a=2, b=3 עם עמודות i ו-result, או לחצו על "צעד אחר צעד" וראו איך result משתנה.','בכל סיבוב כופלים שוב באותו מספר a, ובסך הכול b פעמים. איזו פעולה מתמטית זו?']},
+{k:'write',s:'עצרת',h:'כתוב פונקציה המקבלת מספר ומחזירה את העצרת שלו.',x:'<p>לדוגמה, עבור 5 הפונקציה תחזיר 120, כי '+C('1*2*3*4*5 = 120')+'.</p>',c:start(),
+ hs:['הפונקציה מקבלת מספר שלם אחד ומחזירה מספר שלם. התחילו מהכותרת: טיפוס מוחזר, שם, ובסוגריים הפרמטר והטיפוס שלו.','צריך משתנה שצובר מכפלה. בסכום מתחילים מ-0. מאיזה ערך צריך להתחיל בכפל?','השלימו את המקומות החסרים:'+P('int factorial(int n)\n{\n    int result = ___, i;\n    for (i = 1; i <= ___; i++)\n        result = ___;\n    return ___;\n}')]},
+{k:'read',s:'prime',h:'הסבר מה תפקידה של הפונקציה הנתונה.',x:'<p>הפונקציה '+C('prime')+' נמצאת בעורך, עם main קצרה שהוספנו להרצה.</p>',
+ pr:[['מה מחזירה prime(7)?',1,'האם יש מספר בין 2 ל-6 שמחלק את 7 בלי שארית?'],['מה מחזירה prime(9)?',0,'בדקו את השארית של 9 בחלוקה ל-3.'],['בקריאה prime(15), מה הערך של i כשהפונקציה מסתיימת?',3,'return מסיים את הפונקציה מיד, גם באמצע הלולאה.'],['מה מחזירה prime(1)?',1,'האם הלולאה מתבצעת כש-n שווה 1? ולאיזו פקודה מגיעים?']],
+ c:start('int prime(int n)\n{\n    int i;\n    for (i = 2; i < n; i++)\n    {\n        if (n % i == 0)\n            return 0;\n    }\n    return 1;\n}','    printf("%d\\n", prime(15));'),
+ hs:['הביטוי '+C('n % i == 0')+' בודק אם n מתחלק ב-i בלי שארית.','מתי מגיעים ל-'+C('return 1')+'? רק אם אף אחד מהמספרים 2 עד n-1 לא גרם ל-'+C('return 0')+'.','הריצו עבור 5, 6, 7, 8, 11 ורשמו למי חזר 1. מה משותף למספרים האלה? בהסבר ציינו גם מה המשמעות של 0 ושל 1, ואם התוצאה עבור 1 נכונה מבחינה מתמטית.']},
+{k:'write',s:'לוח כפל',h:'כתוב פונקציה המדפיסה את לוח הכפל על המסך.',x:'<p>הבדיקה מצפה ללוח של 10 שורות ו-10 עמודות.</p>',c:start('', '    // קראו כאן לפונקציה\n'),
+ hs:['הפונקציה רק מדפיסה ולא מחזירה ערך. איזה טיפוס מוחזר מתאים לה?','לוח הוא טבלה, ולכן צריך לולאה בתוך לולאה: החיצונית לשורות והפנימית לעמודות. בכל תא מודפס '+C('i * j')+'.','יורדים שורה רק אחרי שהלולאה הפנימית הסתיימה. התבנית '+C('%4d')+' שומרת על עמודות ישרות.'+P('void multTable()\n{\n    int i, j;\n    for (i = 1; i <= ___; i++)\n    {\n        for (j = 1; j <= ___; j++)\n            printf("%4d", ___);\n        printf(___);\n    }\n}')]},
+{k:'prog',s:'צלזיוס',h:'כתוב תוכנית הממירה מעלות מצלזיוס לפרנהייט בעזרת פונקציה.',x:'<p>נוסחת ההמרה: '+C('F = C * 9 / 5 + 32')+'</p>',c:start('','    // קלטו מעלות בצלזיוס, קראו לפונקציה והדפיסו את התוצאה\n'),
+ hs:['הפונקציה מקבלת מעלות צלזיוס ומחזירה פרנהייט. מעלות יכולות להיות 36.6, אז איזה טיפוס מתאים?','ב-C הביטוי '+C('9 / 5')+' הוא חלוקה של שלמים ושווה 1. כתבו '+C('9.0 / 5')+'.','ל-double קולטים עם '+C('%lf')+' ומדפיסים עם '+C('%.1f')+'.'+P('double toFahrenheit(double c)\n{\n    return ___;\n}\n\n// main:\ndouble c;\nscanf("%lf", ___);\nprintf("%.1f\\n", toFahrenheit(___));')]},
+{k:'read',s:'tav',h:'נתונה תוכנית המשתמשת בפונקציה. הסבר מה תפקידה של הפונקציה ומה מבצע קטע התוכנית.',x:'<p>התוכנית בעורך. הריצו אותה, הקלידו מספר בחלון הפלט ולחצו Enter.</p>',
+ pr:[['המשתמש הקליד 4. כמה שורות יש במטריצה, בלי הכותרת?',4,'הלולאה החיצונית קובעת את מספר השורות.'],['המשתמש הקליד 4. כמה סימני @ יש במטריצה, בלי הכותרת?',16,'בכל שורה יש n סימנים, ויש n שורות.'],['איזה ערך מחזירה tav(4)?',0,'חפשו את פקודת return.']],
+ c:'#include <stdio.h>\n\nint tav(int n)\n{\n    int i, j;\n    {\n        printf("The matrix of @:\\n");\n        for (i = 1; i <= n; i++)\n        {\n            for (j = 1; j <= n; j++)\n                printf("\\t@\\t");\n            printf("\\n");\n        }\n    }\n    return 0;\n}\n\nvoid main()\n{\n    int n;\n    printf("Enter number for nXn: ");\n    scanf("%d", &n);\n    tav(n);\n}\n',
+ hs:['הפרידו בין שני החלקים: מה קורה ב-main (קלט וקריאה) ומה קורה בתוך tav (הדפסה).','הלולאה הפנימית מדפיסה שורה אחת של @. הלולאה החיצונית חוזרת על זה n פעמים. '+C('\\t')+' הוא טאב.','שימו לב: tav מחזירה 0, אבל main לא משתמשת בערך הזה. ציינו בהסבר אם היה אפשר להגדיר אותה void.']},
+{k:'prog',s:'max',h:'כתוב פונקציה max המקבלת שני מספרים שלמים ומחזירה את הערך הגדול מבין השניים.',x:'<p>שבץ את הפונקציה בתוכנית הבודקת 10 זוגות של מספרים.</p>',c:start('// כתבו כאן את הפונקציה max\n','    // קלטו 10 זוגות, והדפיסו את הגדול בכל זוג\n'),
+ hs:['הפונקציה מקבלת שני פרמטרים מטיפוס int ומחזירה int. בתוכה מספיק if אחד.','בפונקציה לא קולטים ולא מדפיסים. את הקלט, הלולאה וההדפסה כותבים ב-main.','מבנה התוכנית:'+P('int max(int a, int b)\n{\n    if (___)\n        return ___;\n    return ___;\n}\n\n// main:\nfor (i = 1; i <= ___; i++)\n{\n    scanf("%d%d", &x, &y);\n    printf("%d\\n", max(___, ___));\n}')]},
+{k:'prog',s:'n!',h:'כתוב פונקציה המקבלת מספר שלם וחיובי n ומחשבת את '+C('n!')+', כלומר '+C('1*2*…*n')+'.',x:'<p>שבץ את הפונקציה בתוכנית המחשבת את '+C('n!')+' למספרים 1 עד 7.</p>',c:start('','    // לולאה מ-1 עד 7: קראו לפונקציה והדפיסו\n'),
+ hs:['אפשר להשתמש בפונקציה שכתבתם בשאלה 2. כאן החלק החדש הוא main.','ב-main לא צריך scanf. משתנה הלולאה עצמו הוא הערך ששולחים לפונקציה.',P('for (i = ___; i <= ___; i++)\n    printf("%d! = %d\\n", i, factorial(___));')]},
+{k:'prog',s:'מחשבון',h:'כתוב תוכנית שקולטת 2 מספרים ממשיים מהמשתמש ומאפשרת לו לבחור פעולה:',x:'<ul><li>חיבור בין מספרים</li><li>חיסור בין מספרים</li><li>כפל בין מספרים</li><li>חילוק בין מספרים</li></ul><p>כל אחת מהפעולות תבוצע ע"י פונקציה שתקבל את שני המספרים שנקלטו ותחזיר את התוצאה. את אפשרות הבחירה יש לבצע בעזרת '+C('switch-case')+'.</p>',c:start('// כתבו כאן ארבע פונקציות\n','    // קלטו שני מספרים, הציגו תפריט, קלטו בחירה, והשתמשו ב-switch\n'),
+ hs:['התחילו מפונקציה אחת, למשל חיבור: שני פרמטרים double, ומחזירה double. שלוש האחרות נראות כמעט אותו דבר.','אם קולטים את הפעולה כתו, כתבו רווח לפני התבנית: '+C('scanf(" %c", &op)')+'. בלי הרווח ייקלט ה-Enter שנשאר מהקלט הקודם.','בכל case קוראים לפונקציה המתאימה ומסיימים ב-break:'+P("switch (op)\n{\n    case '+':\n        result = add(a, b);\n        break;\n    case '-':\n        ___\n    ___\n    default:\n        printf(\"Error\\n\");\n}"),'לפני החילוק בדקו שהמספר השני שונה מ-0.']}];
+const KN={read:'קריאת קוד',write:'כתיבת פונקציה',prog:'תוכנית שלמה'};
+/* ---- מצב */
+const KEY='c-functions-ws1';let S={cur:1,name:'',q:{}},n=1,lines=[],last=null,step=-1,undo=null;
+const D=i=>S.q[i]=S.q[i]||{},code=i=>D(i).code??Q[i-1].c;
+const done=i=>{const q=Q[i-1],d=D(i);return q.pr?(d.pok||[]).filter(Boolean).length==q.pr.length&&(d.x||'').trim().length>=20:d.okc!=null&&d.okc===code(i)};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S);map();rep()};
+const Y={read:78,write:50,prog:22};
+$('map').innerHTML=`<svg viewBox="0 0 900 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${Q.map((q,i)=>{const x=850-i*100,y=Y[q.k]-8,p=i?Y[Q[i-1].k]-8:y;return(p!=y?`${x+72},${p} ${x+28},${y} `:'')+`${x},${y}`}).join(' ')}"/></svg>`+Q.map((q,i)=>`<button id="st${i+1}" class="${q.k}" style="right:${(i+.5)/9*100}%;top:${Y[q.k]-8}%"><b></b><span dir="auto">${q.s}</span></button>`).join('');
+Q.forEach((q,i)=>$('st'+(i+1)).onclick=()=>{if(location.hash=='#q'+(i+1))show(i+1);else location.hash='q'+(i+1)});
+function map(){Q.forEach((q,i)=>{const b=$('st'+(i+1)),ok=done(i+1),c=n==i+1;b.className=q.k+(c?' cur':'')+(ok?' ok':'');b.firstChild.textContent=ok?'✓':i+1;b.setAttribute('aria-label',`שאלה ${i+1}, ${q.s}${ok?', הושלמה':''}`);c?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})}
+/* ---- הצגת שאלה */
+function show(i){n=S.cur=i;const q=Q[i-1],d=D(i);$('q').className='w '+q.k;$('kd').textContent=`שאלה ${i} · ${KN[q.k]}`;$('qt').innerHTML=`<h2>${q.h}</h2>${q.x}`;
+ $('pd').hidden=$('xd').hidden=!q.pr;$('chk').hidden=!!q.pr;$('xp').value=d.x||'';
+ $('ps').innerHTML=(q.pr||[]).map((p,j)=>`<div class="pr"><label for="p${j}" dir="auto">${p[0]}</label><input id="p${j}" inputmode="numeric" autocomplete="off"><div class="fb" id="f${j}"></div></div>`).join('');
+ (q.pr||[]).forEach((p,j)=>{const e=$('p'+j);e.value=d.p?.[j]||'';if(d.pok?.[j])pf(j,1);e.oninput=()=>{(d.p=d.p||[])[j]=e.value;(d.pok=d.pok||[])[j]=0;$('f'+j).textContent='';$('f'+j).className='fb';save()};e.onkeydown=v=>{if(v.key=='Enter')$('pb').click()}});
+ hints();$('cd').value=code(i);undo=null;$('rs').textContent='קוד התחלתי';clear();draw();$('ed').scrollTop=0;save()}
+const pf=(j,ok)=>{$('f'+j).className='fb '+(ok?'y':'n');$('f'+j).textContent=ok?'נכון':Q[n-1].pr[j][2]};
+$('pb').onclick=()=>{const d=D(n);d.pok=Q[n-1].pr.map((p,j)=>{const v=$('p'+j).value.trim();if(!v){$('f'+j).className='fb n';$('f'+j).textContent='עוד לא נכתבה תשובה';return 0}const ok=Number(v)===p[1]?1:0;pf(j,ok);return ok});save()};
+$('xp').oninput=e=>{D(n).x=e.target.value;save()};
+function hints(){const h=Q[n-1].hs,k=D(n).h||0;$('hs').innerHTML=h.slice(0,k).map((t,j)=>`<li><b>רמז ${j+1}</b>${t}</li>`).join('');$('hb').hidden=k>=h.length;$('hb').textContent=k?`רמז נוסף (${k+1} מתוך ${h.length})`:`רמז ראשון (מתוך ${h.length})`}
+$('hb').onclick=()=>{D(n).h=(D(n).h||0)+1;hints();save()};
+/* ---- עורך */
+const cd=$('cd'),TK=/(\/\/.*|\/\*[\s\S]*?(?:\*\/|$))|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(^[ \t]*#.*)|\b(int|char|short|long|float|double|void|unsigned|signed|const|static|if|else|for|while|do|switch|case|default|break|continue|return|sizeof)\b|\b(\d[\w.]*)/gm;
+let mark={};
+function draw(){const s=cd.value;let o='',i=0;for(const m of s.matchAll(TK)){o+=esc(s.slice(i,m.index));const t=m[1]?'em':m[2]?'q':m[3]||m[5]?'s':'u';o+=`<${t}>${esc(m[0])}</${t}>`;i=m.index+m[0].length}
+ $('hl').innerHTML=(mark.l?`<div class="ln ${mark.c}" style="top:calc(12px + ${(mark.l-1)*1.55}em)"></div>`:'')+o+esc(s.slice(i))+'\n';
+ $('gt').innerHTML=s.split('\n').map((_,j)=>`<i class="${mark.l==j+1?mark.c:''}">${j+1}</i>`).join('')}
+const setMark=(l,c)=>{mark=l?{l,c}:{};draw();if(l){const e=$('ed'),h=e.scrollHeight&&$('gt').children[l-1];if(h){const y=h.offsetTop-$('gt').offsetTop;if(y<e.scrollTop+10||y>e.scrollTop+e.clientHeight-50)e.scrollTop=y-e.clientHeight/2}}};
+const ins=t=>{if(!document.execCommand('insertText',false,t)){cd.setRangeText(t,cd.selectionStart,cd.selectionEnd,'end');cd.dispatchEvent(new Event('input'))}};
+cd.oninput=()=>{D(n).code=cd.value;undo=null;$('rs').textContent='קוד התחלתי';clear();draw();save()};
+let esc1=false;
+cd.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key=='Enter'){e.preventDefault();$('run').click();return}
+ if(e.key=='Escape'){esc1=true;return}
+ if(e.key=='Tab'&&!esc1&&!e.shiftKey){e.preventDefault();ins('    ')}
+ else if(e.key=='Enter'){e.preventDefault();const b=cd.value.slice(0,cd.selectionStart),l=b.slice(b.lastIndexOf('\n')+1);ins('\n'+/^[ \t]*/.exec(l)[0]+(/\{\s*$/.test(l)?'    ':''))}
+ else if(e.key=='}'){const p=cd.selectionStart,b=cd.value.slice(0,p),l=b.slice(b.lastIndexOf('\n')+1);if(p==cd.selectionEnd&&/^ {4,}$/.test(l)){e.preventDefault();cd.setSelectionRange(p-4,p);ins('}')}}
+ if(e.key!='Tab')esc1=false};
+$('rs').onclick=()=>{const old=cd.value;if(undo!=null){D(n).code=cd.value=undo;undo=null;$('rs').textContent='קוד התחלתי'}else{if(old==Q[n-1].c)return;cd.value=Q[n-1].c;delete D(n).code;undo=old;$('rs').textContent='החזרת הקוד שלי'}clear();draw();save()};
+/* ---- הרצה */
+function clear(){$('ms').hidden=false;mark={};last=null;step=-1;lines=[];$('to').textContent='';$('ms').innerHTML='';$('fi').hidden=true;$('stp').hidden=true;$('ck').innerHTML=''}
+const msg=(c,l,t)=>`<div class="msg ${c}"><b>${c=='err'?'שגיאה':'שימו לב'}${l?`, שורה ${l}`:''}:</b><span>${esc(t)}</span></div>`;
+function comp(){try{return MiniC.compile(cd.value)}catch(e){if(!(e instanceof MiniC.CErr))console.error(e);$('ms').innerHTML=msg('err',e.line,e.line?e.message:'הקוד לא נקרא כראוי. בדקו סוגריים ונקודה-פסיק.');setMark(e.line,'e');return null}}
+const tr=(t,len=1/0,k=1/0)=>{let o='';for(const x of t){if('i'in x){if(k--<=0)break;o+=`<span>${esc(x.i)}</span>\n`}else{o+=esc(x.o.slice(0,len));len-=x.o.length;if(len<0)break}}return o};
+let opt={};
+function exec(){const p=comp();if(!p)return;const r=last=p.run(lines,{trace:1,...opt});$('to').innerHTML=tr(r.tr);$('to').scrollTop=1e6;
+ $('ms').innerHTML=p.warns.map(w=>msg('wrn',w.line,w.msg)).join('')+(r.err?msg('err',r.err.line,r.err.msg):'')+(r.status=='done'?`<p class="note" style="color:#b9c0cc">${r.out?'התוכנית הסתיימה.':'התוכנית הסתיימה בלי להדפיס כלום.'}</p>`:'')+(r.bad&&r.status!='done'?msg('wrn',0,'הקלט לא התאים לתבנית של scanf, ולכן לא נקרא.'):'');
+ setMark(r.err?.line,'e');$('fi').hidden=r.status!='need';if(r.status=='need'){$('in').value='';$('in').focus({preventScroll:false})}}
+$('run').onclick=()=>{clear();opt={seed:Date.now()&0x7fffffff,now:Math.floor(Date.now()/1000)};exec()};
+$('fi').onsubmit=e=>{e.preventDefault();lines.push($('in').value);const st=!$('stp').hidden;exec();if(st)go(step)};
+/* ---- צעד אחר צעד */
+$('sb').onclick=()=>{if(!$('stp').hidden){$('stp').hidden=true;$('ms').hidden=false;step=-1;setMark(last?.err?.line,'e');if(last)$('to').innerHTML=tr(last.tr);return}if(!last)$('run').click();if(!last||!last.trace?.length)return;$('stp').hidden=false;go(0)};
+function go(i){const t=last?.trace;if(!t?.length)return;const end=t.length;$('ms').hidden=i<end;step=Math.max(0,Math.min(i,end));$('sr').max=end;$('sr').value=step;$('s0').disabled=!step;$('s1').disabled=step==end;
+ const x=t[Math.min(step,end-1)];$('sn').textContent=step==end?(last.status=='need'?'מחכה לקלט':last.cut?`${end} הצעדים הראשונים`:'סוף'):`צעד ${step+1} מתוך ${end}${last.cut?'+':''}`;
+ if(step==end){setMark(last.err?.line,'e');$('to').innerHTML=tr(last.tr);$('sf').innerHTML='';return}
+ setMark(x.line,'s');$('to').innerHTML=tr(last.tr,x.out,x.k);$('sf').innerHTML=x.fr.map(f=>`<div class="fr m"><b>${esc(f.n)}()</b>${f.v.map(([a,b])=>`${esc(a)} = ${esc(b)}`).join('<br>')||'—'}</div>`).join('')}
+$('s0').onclick=()=>go(step-1);$('s1').onclick=()=>go(step+1);$('sr').oninput=e=>go(+e.target.value);
+/* ---- בדיקה */
+$('chk').onclick=()=>{clear();const p=comp();if(!p)return;let a;if(!p.hasMain)a=[R(0,'יש פונקציה main',p.run([]).err.msg)];else a=CK[n](p);$('ms').innerHTML=p.warns.map(w=>msg('wrn',w.line,w.msg)).join('');draw();const ok=a.every(x=>x.ok||x.bonus);const d=D(n);d.tries=(d.tries||0)+1;d.res=`${a.filter(x=>x.ok&&!x.bonus).length}/${a.filter(x=>!x.bonus).length}`;d.resc=cd.value;if(ok)d.okc=cd.value;
+ $('ck').innerHTML=`<p class="res">${ok?'כל הבדיקות עברו':`עברו ${d.res} בדיקות`}</p><ul>${a.map(x=>`<li class="${x.ok?'y':x.bonus?'':'n'}"><bdi>${esc(x.t)}</bdi>${x.note?`<small>${esc(x.note)}</small>`:''}</li>`).join('')}</ul>`;$('ck').scrollIntoView({block:'nearest'});save()};
+/* ---- הגשה */
+function rep(){const o=['דף עבודה בנושא פונקציות','שם: '+(S.name||'—'),`הושלמו: ${Q.filter((q,i)=>done(i+1)).length} מתוך 9`];Q.forEach((q,i)=>{const d=D(i+1);o.push('','='.repeat(40),`שאלה ${i+1} (${q.s})`,`רמזים: ${d.h||0} מתוך ${q.hs.length}`);if(q.pr){o.push(`שאלות הבנה: ${(d.pok||[]).filter(Boolean).length} מתוך ${q.pr.length} נכונות`,'הסבר: '+(d.x?.trim()||'—'))}else{o.push(`בדיקה: ${d.okc!=null&&d.okc===code(i+1)?'עברה':d.res&&d.resc===code(i+1)?d.res:'לא נבדק'} (ניסיונות: ${d.tries||0})`);o.push(d.code&&d.code!=q.c?'\n'+d.code.trim():'לא נכתב קוד')}});$('rp').value=o.join('\n')}
+$('nm').oninput=e=>{S.name=e.target.value;save()};
+$('cp').onclick=async()=>{rep();try{await navigator.clipboard.writeText($('rp').value);$('cpm').textContent='הועתק. אפשר להדביק.'}catch(e){$('dt').open=true;$('rp').focus();$('rp').select();$('cpm').textContent='הדפדפן חסם העתקה. הטקסט מסומן למטה, לחצו Ctrl+C.'}};
+/* ---- התחלה */
+const route=()=>{const m=/^#q([1-9])$/.exec(location.hash);return m?+m[1]:0};
+addEventListener('hashchange',()=>{const r=route();if(r)show(r)});
+const boot=d=>{if(!d?.q)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.q)S={...S,...d};$('nm').value=S.name;show(route()||S.cur||1)};
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+}
+</script></body></html>
